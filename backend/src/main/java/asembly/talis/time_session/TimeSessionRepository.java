@@ -16,6 +16,9 @@ public interface TimeSessionRepository extends JpaRepository<TimeSession, Long> 
     @Query("SELECT s FROM TimeSession s WHERE s.task.id = :taskId AND s.endTime IS NULL")
     Optional<TimeSession> findActiveSession(Long taskId);
 
+    @Query("SELECT SUM(s.durationInMin) FROM TimeSession s WHERE s.task.id = :taskId AND s.endTime IS NOT NULL")
+    int totalDurationByTaskId(Long taskId);
+
     @Query("SELECT s FROM TimeSession s JOIN s.task t where t.profile.id = :profileId ORDER BY s.endTime DESC")
     List<TimeSession> findAllByProfileId(Long profileId);
 

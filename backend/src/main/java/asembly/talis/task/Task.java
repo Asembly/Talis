@@ -6,7 +6,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import asembly.talis.action.Action;
+import asembly.talis.attribute.Attribute;
 import asembly.talis.common.NamedEntity;
 import asembly.talis.common.enums.Difficulty;
 import asembly.talis.common.enums.StatusTask;
@@ -61,7 +61,7 @@ public class Task extends NamedEntity {
     private Profile profile;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    private Action action;
+    private Attribute attribute;
 
     @Builder.Default
     @ManyToMany

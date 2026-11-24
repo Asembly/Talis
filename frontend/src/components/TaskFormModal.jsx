@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import Modal from './Modal'
-import { AlertIcon, LayersIcon, PlusIcon, TagIcon } from './icons'
+import { AlertIcon, CheckIcon, DomainIcon, PlusIcon, TagIcon } from './icons'
 import {
   DIFFICULTY_META,
   DIFFICULTY_ORDER,
   TAG_COLOR_LABELS,
   TAG_COLOR_ORDER,
+  attributeMeta,
   tagColorHex,
 } from '../lib/meta'
 import { fromLocalInput, toLocalInputValue } from '../lib/format'
@@ -15,21 +16,22 @@ const EMPTY_FORM = {
   name: '',
   description: '',
   difficulty: 'MEDIUM',
-  actionId: '',
+  attributeId: '',
   scheduledAt: '',
   deadline: '',
   tagIds: [],
 }
 
-function toFormState(task, fallbackActionId) {
+function toFormState(task, fallbackAttributeId) {
   if (!task) {
-    return { ...EMPTY_FORM, actionId: fallbackActionId != null ? String(fallbackActionId) : '' }
+    return { ...EMPTY_FORM, attributeId: fallbackAttributeId || '' }
   }
+
   return {
     name: task.name ?? '',
     description: task.description ?? '',
     difficulty: task.difficulty && DIFFICULTY_META[task.difficulty] ? task.difficulty : 'MEDIUM',
-    actionId: task.actionId != null ? String(task.actionId) : '',
+    attributeId: task.attributeId != null ? String(task.attributeId) : fallbackAttributeId || '',
     scheduledAt: toLocalInputValue(task.scheduledAt),
     deadline: toLocalInputValue(task.deadline),
     tagIds: Array.isArray(task.tagsId) ? task.tagsId.map(Number) : [],
@@ -40,8 +42,7 @@ export default function TaskFormModal({
   open,
   onClose,
   onSubmit,
-  actions = [],
-  onOpenLibrary,
+  attributes = [],
   tags = [],
   onCreateTag,
 }) {
@@ -55,23 +56,31 @@ export default function TaskFormModal({
   const [tagBusy, setTagBusy] = useState(false)
   const [tagError, setTagError] = useState(null)
 
-  const firstActionId = actions[0]?.id ?? null
+  const firstAttributeId = attributes[0]
+    ? String(attributes[0].attributeId ?? attributes[0].id ?? '')
+    : ''
 
   useEffect(() => {
     if (!open) return
-    setForm(toFormState(null, firstActionId))
+    setForm(toFormState(null, firstAttributeId))
     setErrors({})
     setSubmitError(null)
     setBusy(false)
     setTagName('')
     setTagError(null)
     setTagBusy(false)
-  }, [open, firstActionId])
+  }, [open, firstAttributeId])
 
   const update = (field) => (event) => {
     const value = event.target.value
     setForm((previous) => ({ ...previous, [field]: value }))
     setErrors((previous) => (previous[field] ? { ...previous, [field]: null } : previous))
+    if (submitError) setSubmitError(null)
+  }
+
+  const selectAttribute = (attributeId) => {
+    setForm((previous) => ({ ...previous, attributeId: String(attributeId) }))
+    setErrors((previous) => (previous.attributeId ? { ...previous, attributeId: null } : previous))
     if (submitError) setSubmitError(null)
   }
 
@@ -132,7 +141,7 @@ export default function TaskFormModal({
     const nextErrors = {}
     const name = form.name.trim()
     if (!name) nextErrors.name = 'Введите название задачи.'
-    if (!form.actionId) nextErrors.actionId = 'Выберите действие.'
+    if (!form.attributeId) nextErrors.attributeId = 'Выберите грань, которая будет расти.'
     if (deadlineHint) nextErrors.deadline = deadlineHint
     if (Object.keys(nextErrors).length > 0) {
       setErrors(nextErrors)
@@ -147,7 +156,7 @@ export default function TaskFormModal({
         name,
         description: form.description.trim() || null,
         difficulty: form.difficulty,
-        actionId: Number(form.actionId),
+        attributeId: Number(form.attributeId),
         scheduledAt: fromLocalInput(form.scheduledAt),
         deadline: fromLocalInput(form.deadline),
         tagsId: form.tagIds,
@@ -165,7 +174,7 @@ export default function TaskFormModal({
       open={open}
       onClose={onClose}
       title="Новая задача"
-      subtitle="Опишите задачу и выберите действие, за которое начисляется опыт."
+      subtitle="Опишите задачу и выберите грань, которая получит опыт."
       size="md"
       footer={
         <>
@@ -192,7 +201,11 @@ export default function TaskFormModal({
             autoComplete="off"
             autoFocus
           />
-          {errors.name ? <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>{errors.name}</p> : null}
+          {errors.name ? (
+            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>
+              {errors.name}
+            </p>
+          ) : null}
         </div>
 
         <div>
@@ -206,6 +219,88 @@ export default function TaskFormModal({
             onChange={update('description')}
             placeholder="Детали, критерии готовности"
           />
+        </div>
+
+        <div>
+          <div className="flex items-center justify-between gap-2">
+            <span className="label !mb-0">Грань</span>
+            <span className="text-[9.5px]" style={{ color: 'var(--c-muted)' }}>
+              опыт пойдёт сюда
+            </span>
+          </div>
+
+          {attributes.length === 0 ? (
+            <p
+              className="mt-1.5 px-3 py-2.5 text-[11px]"
+              style={{
+                borderRadius: 'var(--radius-sm, 12px)',
+                backgroundColor: 'var(--c-sunken)',
+                color: 'var(--c-muted)',
+              }}
+            >
+              Грани ещё не загружены. Обновите профиль и попробуйте снова.
+            </p>
+          ) : (
+            <div className="mt-1.5 grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {attributes.map((attribute, index) => {
+                const id = attribute.attributeId ?? attribute.id
+                const meta = attributeMeta(attribute.name, index)
+                const active = String(form.attributeId) === String(id)
+
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => selectAttribute(id)}
+                    aria-pressed={active}
+                    className="flex items-start gap-2.5 p-2.5 text-left transition"
+                    style={{
+                      border: '1px solid',
+                      borderColor: active
+                        ? `color-mix(in srgb, ${meta.color} 60%, transparent)`
+                        : 'var(--c-line)',
+                      borderRadius: 'var(--radius-sm, 12px)',
+                      backgroundColor: active
+                        ? `color-mix(in srgb, ${meta.color} 14%, transparent)`
+                        : 'transparent',
+                    }}
+                  >
+                    <span
+                      className="flex h-8 w-8 shrink-0 items-center justify-center"
+                      style={{
+                        borderRadius: 'calc(var(--radius-sm, 12px) * 0.7)',
+                        backgroundColor: `color-mix(in srgb, ${meta.color} 18%, transparent)`,
+                        color: meta.color,
+                      }}
+                      aria-hidden="true"
+                    >
+                      <DomainIcon name={attribute.name} size={15} />
+                    </span>
+
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[12px] font-semibold text-ink">{meta.label}</span>
+                      <span className="mt-0.5 block text-[9.5px] leading-snug" style={{ color: 'var(--c-muted)' }}>
+                        {meta.hint}
+                      </span>
+                      <span className="mt-0.5 block text-[9px] font-semibold" style={{ color: meta.color }}>
+                        ур. {Number(attribute.level) || 1}
+                      </span>
+                    </span>
+
+                    {active ? (
+                      <CheckIcon size={13} className="mt-0.5 shrink-0" style={{ color: meta.color }} />
+                    ) : null}
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          {errors.attributeId ? (
+            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>
+              {errors.attributeId}
+            </p>
+          ) : null}
         </div>
 
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
@@ -228,58 +323,6 @@ export default function TaskFormModal({
           </div>
 
           <div>
-            <label className="label" htmlFor="task-action">
-              Действие
-            </label>
-            {actions.length > 0 ? (
-              <select
-                id="task-action"
-                className="input mt-1.5 w-full"
-                value={form.actionId}
-                onChange={update('actionId')}
-              >
-                <option value="">Выберите</option>
-                {actions.map((action) => (
-                  <option key={action.id} value={action.id}>
-                    {action.name}
-                  </option>
-                ))}
-              </select>
-            ) : (
-              <button
-                type="button"
-                onClick={onOpenLibrary}
-                className="mt-1.5 flex min-h-[38px] w-full items-center justify-center gap-2 border border-dashed px-3 py-2 text-[11.5px] font-semibold transition hover:border-transparent"
-                style={{
-                  borderRadius: 'var(--radius-sm, 12px)',
-                  borderColor: 'color-mix(in srgb, var(--c-accent) 35%, var(--c-line))',
-                  color: 'var(--c-accent)',
-                  backgroundColor: 'var(--c-accent-soft)',
-                }}
-              >
-                <PlusIcon size={13} />
-                Создать действие
-              </button>
-            )}
-          </div>
-        </div>
-
-        {errors.actionId ? <p className="text-[11px]" style={{ color: 'var(--c-negative)' }}>{errors.actionId}</p> : null}
-
-        {actions.length > 0 ? (
-          <button
-            type="button"
-            onClick={onOpenLibrary}
-            className="inline-flex items-center gap-1.5 text-[11px] font-semibold transition"
-            style={{ color: 'var(--c-accent)' }}
-          >
-            <LayersIcon size={12} />
-            Управление действиями
-          </button>
-        ) : null}
-
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-          <div>
             <label className="label" htmlFor="task-scheduled">
               Начало
             </label>
@@ -291,19 +334,19 @@ export default function TaskFormModal({
               onChange={update('scheduledAt')}
             />
           </div>
+        </div>
 
-          <div>
-            <label className="label" htmlFor="task-deadline">
-              Дедлайн
-            </label>
-            <input
-              id="task-deadline"
-              type="datetime-local"
-              className="input mt-1.5 w-full"
-              value={form.deadline}
-              onChange={update('deadline')}
-            />
-          </div>
+        <div>
+          <label className="label" htmlFor="task-deadline">
+            Дедлайн
+          </label>
+          <input
+            id="task-deadline"
+            type="datetime-local"
+            className="input mt-1.5 w-full"
+            value={form.deadline}
+            onChange={update('deadline')}
+          />
         </div>
 
         <div>
@@ -326,14 +369,13 @@ export default function TaskFormModal({
                       border: '1px solid',
                       borderColor: selected ? hex : 'var(--c-line)',
                       borderRadius: 'calc(var(--radius-sm, 12px) * 0.7)',
-                      backgroundColor: selected ? `color-mix(in srgb, ${hex} 22%, transparent)` : 'transparent',
+                      backgroundColor: selected
+                        ? `color-mix(in srgb, ${hex} 22%, transparent)`
+                        : 'transparent',
                       color: selected ? 'var(--c-ink)' : 'var(--c-muted)',
                     }}
                   >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: hex }}
-                    />
+                    <span className="h-2 w-2 rounded-full" style={{ backgroundColor: hex }} />
                     {tag.name}
                   </button>
                 )
@@ -406,12 +448,16 @@ export default function TaskFormModal({
           ) : null}
 
           {tagError ? (
-            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>{tagError}</p>
+            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>
+              {tagError}
+            </p>
           ) : null}
         </div>
 
         {errors.deadline ? (
-          <p className="text-[11px]" style={{ color: 'var(--c-negative)' }}>{errors.deadline}</p>
+          <p className="text-[11px]" style={{ color: 'var(--c-negative)' }}>
+            {errors.deadline}
+          </p>
         ) : null}
 
         {submitError ? (

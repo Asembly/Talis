@@ -1,15 +1,30 @@
 import { create } from 'zustand'
 import { getErrorMessage } from '../api/client'
 import { profileApi } from '../api/endpoints'
+import { ATTRIBUTE_ORDER } from '../lib/meta'
+
+const DOMAIN_BY_KEY = new Map(ATTRIBUTE_ORDER.map((name) => [name.toLowerCase(), name]))
+const DOMAIN_ORDER = new Map(ATTRIBUTE_ORDER.map((name, index) => [name, index]))
 
 function normalizeAttributes(data) {
-  return (Array.isArray(data) ? data : []).map((item) => ({
-    ...item,
-    id: item?.attributeId ?? item?.id ?? null,
-    level: Number(item?.level) || 0,
-    currentXp: Number(item?.currentXp) || 0,
-    nextLevelUp: Number(item?.nextLevelUp) || 0,
-  }))
+  return (Array.isArray(data) ? data : [])
+    .map((item) => {
+      const canonical = DOMAIN_BY_KEY.get(String(item?.name || '').trim().toLowerCase())
+      if (!canonical) return null
+
+      return {
+        ...item,
+        name: canonical,
+        id: item?.attributeId ?? item?.id ?? null,
+        level: Number(item?.level) || 0,
+        currentXp: Number(item?.currentXp) || 0,
+        nextLevelUp: Number(item?.nextLevelUp) || 0,
+      }
+    })
+    // Legacy Strength/Intelligence/Agility/Stamina (and any custom rows) must
+    // not leak into the five-domain UI.
+    .filter(Boolean)
+    .sort((first, second) => (DOMAIN_ORDER.get(first.name) ?? 99) - (DOMAIN_ORDER.get(second.name) ?? 99))
 }
 
 /**

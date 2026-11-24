@@ -22,6 +22,6 @@ public record CreateTaskDto(
         @FutureOrPresent(message = "{validation.scheduledAt.futureOrPresent}") LocalDateTime scheduledAt,
         List<Long> tagsId,
         @NotNull(message = "{validation.difficulty.notnull}") Difficulty difficulty,
-        @NotNull(message = "{validation.actionId.notnull}") @Positive(message = "{validation.actionId.positive}") Long actionId,
+        @NotNull(message = "{validation.attributeId.notnull}") @Positive(message = "{validation.attributeId.positive}") Long attributeId,
         @NotNull(message = "{validation.profileId.notnull}") @Positive(message = "{validation.profileId.positive}") Long profileId) {
 }

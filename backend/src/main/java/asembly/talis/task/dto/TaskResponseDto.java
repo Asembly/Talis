@@ -21,5 +21,6 @@ public record TaskResponseDto(
         LocalDateTime finishedAt,
         LocalDateTime scheduledAt,
         BigDecimal potentialXp,
+        Long attributeId,
         List<Long> tagsId) {
 }

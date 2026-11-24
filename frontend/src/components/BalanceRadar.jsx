@@ -48,16 +48,6 @@ export default function BalanceRadar({ attributes = [], size = 300 }) {
     attribute: byName.get(name.toLowerCase()) || null,
   }))
 
-  attributes
-    .filter((attribute) => !ATTRIBUTE_ORDER.includes(String(attribute?.name || '')))
-    .forEach((attribute, index) => {
-      axes.push({
-        name: String(attribute?.name || `attribute-${index}`),
-        label: attribute?.name || '—',
-        attribute,
-      })
-    })
-
   const values = axes.map((axis) => attributeValue(axis.attribute))
   const peak = Math.max(0, ...values)
   const scaleMax = Math.max(MIN_SCALE, Math.ceil(peak))
@@ -98,7 +88,7 @@ export default function BalanceRadar({ attributes = [], size = 300 }) {
       width="100%"
       height="auto"
       role="img"
-      aria-label="Колесо баланса атрибутов"
+      aria-label="Баланс граней"
       style={{ display: 'block', overflow: 'visible' }}
     >
       {rings.map((ring, index) => (

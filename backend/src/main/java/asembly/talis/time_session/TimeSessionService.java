@@ -129,4 +129,8 @@ public class TimeSessionService {
         return response;
     }
 
+    public int getTotalDuration(Long taskId) {
+        return sessionRepository.totalDurationByTaskId(taskId);
+    }
+
 }

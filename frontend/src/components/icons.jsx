@@ -293,3 +293,16 @@ export function AchievementIcon({ name, ...props }) {
   const Component = ACHIEVEMENT_ICONS[name] || SparkIcon
   return <Component {...props} />
 }
+
+const DOMAIN_ICONS = {
+  Body: FlameIcon,
+  Mind: SparkIcon,
+  Craft: BoltIcon,
+  Will: ShieldIcon,
+  Bonds: BalanceIcon,
+}
+
+export function DomainIcon({ name, ...props }) {
+  const Icon = DOMAIN_ICONS[name] || SparkIcon
+  return <Icon {...props} />
+}

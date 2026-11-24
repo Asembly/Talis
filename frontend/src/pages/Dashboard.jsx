@@ -18,7 +18,7 @@ import { useProfileStore } from '../stores/profileStore'
 import { useSessionStore } from '../stores/sessionStore'
 import { useTaskStore } from '../stores/taskStore'
 import { buildAchievementStats, evaluateAchievements } from '../lib/achievements'
-import { attributeLabel, difficultyMeta } from '../lib/meta'
+import { attributeColor, attributeLabel, difficultyMeta } from '../lib/meta'
 import {
     clampPercent,
     dayKey,
@@ -38,13 +38,6 @@ const TASK_VIEWS = [
     { id: 'ALL', label: 'Все задачи' },
     { id: 'ACTIVE', label: 'В работе' },
     { id: 'DONE', label: 'Завершённые' },
-]
-
-const ATTRIBUTE_TONES = [
-    'var(--c-accent)',
-    'var(--c-warning)',
-    'var(--c-positive)',
-    'var(--c-accent-strong)',
 ]
 
 function statusMarker(status) {
@@ -562,26 +555,26 @@ export default function Dashboard() {
                     />
 
                     <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted">
-                        Атрибуты
+                        Грани
                     </p>
 
                     {attributes.length === 0 ? (
                         <p className="mt-3 text-[11px]" style={{ color: 'var(--c-muted)' }}>
-                            Атрибуты появятся вместе с первым действием.
+                            Грани появятся вместе с профилем.
                         </p>
                     ) : (
                         <ul className="mt-3 space-y-3">
-                            {attributes.slice(0, 4).map((attribute, index) => {
+                            {attributes.map((attribute, index) => {
                                 const percent = clampPercent(
                                     percentOf(attribute.currentXp, attribute.nextLevelUp || 1),
                                 )
-                                const tone = ATTRIBUTE_TONES[index % ATTRIBUTE_TONES.length]
+                                const tone = attributeColor(attribute.name, index)
 
                                 return (
                                     <li key={attribute.id ?? attribute.name ?? index}>
                                         <div className="flex items-center justify-between gap-2">
                                             <span className="truncate text-[11.5px]" style={{ color: 'var(--c-muted)' }}>
-                                                {attributeLabel(attribute.name) || `Атрибут ${index + 1}`}
+                                                {attributeLabel(attribute.name) || `Грань ${index + 1}`}
                                             </span>
                                             <span className="shrink-0 text-[11px] font-bold" style={{ color: tone }}>
                                                 {Number(attribute.level) || 0}
@@ -647,9 +640,9 @@ export default function Dashboard() {
 
                 <section className="card card-lg p-5">
                     <div className="flex items-center justify-between">
-                        <h2 className="section-title">Колесо баланса</h2>
+                        <h2 className="section-title">Баланс граней</h2>
                         <span className="text-[10px]" style={{ color: 'var(--c-muted)' }}>
-                            {attributes.length} {plural(attributes.length, 'атрибут', 'атрибута', 'атрибутов')}
+                            {attributes.length} {plural(attributes.length, 'грань', 'грани', 'граней')}
                         </span>
                     </div>
 
@@ -657,8 +650,8 @@ export default function Dashboard() {
                         <div className="mt-3">
                             <EmptyState
                                 icon={BoltIcon}
-                                title="Нет атрибутов"
-                                hint="Атрибуты появятся вместе с профилем."
+                                title="Нет граней"
+                                hint="Грани появятся вместе с профилем."
                             />
                         </div>
                     ) : (

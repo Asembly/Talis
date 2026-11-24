@@ -53,7 +53,6 @@ function resetWorkspace() {
     error: null,
     profileId: null,
     tasks: [],
-    actions: [],
     tags: [],
     pendingTaskId: null,
   })

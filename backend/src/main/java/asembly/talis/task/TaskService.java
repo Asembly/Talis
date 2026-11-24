@@ -10,8 +10,8 @@ import java.util.List;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
-import asembly.talis.action.Action;
-import asembly.talis.action.ActionService;
+import asembly.talis.attribute.Attribute;
+import asembly.talis.attribute.AttributeService;
 import asembly.talis.common.enums.StatusTask;
 import asembly.talis.common.events.ProfileLevelUpEvent;
 import asembly.talis.common.events.TaskCompletedEvent;
@@ -39,22 +39,11 @@ public class TaskService {
 
     private final TaskRepository taskRepository;
     private final TaskMapper taskMapper;
-
-    // Profile
     private final ProfileService profileService;
-
-    // Tag
     private final TagService tagService;
-
-    // Time Session
     private final TimeSessionService sessionService;
-
-    // Action
-    private final ActionService actionService;
-
-    // Xp
+    private final AttributeService attributeService;
     private final XpService xpService;
-
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
@@ -68,8 +57,8 @@ public class TaskService {
         if (tags.size() != dto.tagsId().size())
             throw new NotFoundException("Tag by profileId", "id", dto.tagsId());
 
-        var action = actionService.getReferenceEntityById(dto.actionId());
-        var task = buildTask(dto, tags, action, profile);
+        var attribute = attributeService.getReferenceEntityById(dto.attributeId());
+        var task = buildTask(dto, tags, attribute, profile);
 
         var response = taskMapper.toTaskResponse(taskRepository.save(task));
 
@@ -97,9 +86,12 @@ public class TaskService {
 
         var activeSession = sessionService.getActiveSession(id);
         if (activeSession.isPresent()) {
-            sessionService.stopTimer(activeSession.get());
+            var session = activeSession.get();
+            sessionService.stopTimer(session);
 
-            xpService.reward(task, task.getDifficulty().getMultiplier(), activeSession.get().getDurationInMin());
+            var totalDuration = sessionService.getTotalDuration(id);
+            xpService.reward(task, task.getDifficulty().getMultiplier(), totalDuration,
+                    session.getDurationInMin());
         }
 
         task.setStatus(StatusTask.DONE);
@@ -148,7 +140,10 @@ public class TaskService {
         var task = getEntityById(id);
 
         var response = sessionService.stopTimer(task);
-        xpService.reward(task, task.getDifficulty().getMultiplier(), response.durationInMin());
+
+        var totalDuration = sessionService.getTotalDuration(id);
+        xpService.reward(task, task.getDifficulty().getMultiplier(), totalDuration,
+                response.durationInMin());
 
         taskRepository.save(task);
 
@@ -190,14 +185,14 @@ public class TaskService {
         return taskRepository.countByProfileIdAndStatus(profileId, status);
     }
 
-    private Task buildTask(CreateTaskDto dto, Collection<Tag> tags, Action action, Profile profile) {
+    private Task buildTask(CreateTaskDto dto, Collection<Tag> tags, Attribute attribute, Profile profile) {
 
         return Task.builder()
                 .name(dto.name())
                 .createdAt(LocalDateTime.now())
                 .description(dto.description())
                 .tags(new HashSet<>(tags))
-                .action(action)
+                .attribute(attribute)
                 .difficulty(dto.difficulty())
                 .profile(profile)
                 .deadline(dto.deadline())

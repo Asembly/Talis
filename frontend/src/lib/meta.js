@@ -44,27 +44,27 @@ export function statusMeta(status) {
 export const DIFFICULTY_META = {
   EASY: {
     label: 'Лёгкая',
-    multiplier: 0.1,
+    multiplier: 0.8,
     chip: 'chip chip-positive',
   },
   MEDIUM: {
     label: 'Средняя',
-    multiplier: 0.5,
+    multiplier: 1.0,
     chip: 'chip chip-accent',
   },
   HARD: {
     label: 'Сложная',
-    multiplier: 0.75,
+    multiplier: 1.3,
     chip: 'chip chip-warning',
   },
   EXTRA_HARD: {
     label: 'Очень сложная',
-    multiplier: 0.8,
+    multiplier: 1.6,
     chip: 'chip chip-warning',
   },
   INSANE: {
     label: 'Безумная',
-    multiplier: 1,
+    multiplier: 2.0,
     chip: 'chip chip-negative',
   },
 }
@@ -133,21 +133,48 @@ export function tagColorHex(color) {
   return TAG_COLORS[color] || TAG_COLORS.PINK
 }
 
-export const ATTRIBUTE_LABELS = {
-  Strength: 'Сила',
-  Intelligence: 'Интеллект',
-  Agility: 'Ловкость',
-  Stamina: 'Выносливость',
+export const DOMAIN_META = {
+  Body: {
+    label: 'Тело',
+    hint: 'Движение, сон и забота о себе',
+    color: '#D9F99D',
+    icon: 'Body',
+  },
+  Mind: {
+    label: 'Ум',
+    hint: 'Знания, обучение и мышление',
+    color: '#C4B5FD',
+    icon: 'Mind',
+  },
+  Craft: {
+    label: 'Дело',
+    hint: 'Работа, проекты и ремесло',
+    color: '#FDBA74',
+    icon: 'Craft',
+  },
+  Will: {
+    label: 'Воля',
+    hint: 'Режим, порядок и дисциплина',
+    color: '#93C5FD',
+    icon: 'Will',
+  },
+  Bonds: {
+    label: 'Связи',
+    hint: 'Люди, общение и поддержка',
+    color: '#F9A8D4',
+    icon: 'Bonds',
+  },
 }
 
-export const ATTRIBUTE_ORDER = ['Strength', 'Intelligence', 'Agility', 'Stamina']
+export const ATTRIBUTE_LABELS = Object.fromEntries(
+  Object.entries(DOMAIN_META).map(([name, meta]) => [name, meta.label]),
+)
 
-export const ATTRIBUTE_COLORS = {
-  Strength: '#f5b0a8',
-  Intelligence: '#a9c6f5',
-  Agility: '#a9e3c2',
-  Stamina: '#f3d39a',
-}
+export const ATTRIBUTE_ORDER = ['Body', 'Mind', 'Craft', 'Will', 'Bonds']
+
+export const ATTRIBUTE_COLORS = Object.fromEntries(
+  Object.entries(DOMAIN_META).map(([name, meta]) => [name, meta.color]),
+)
 
 const ATTRIBUTE_FALLBACK_COLORS = ['#f7b6d3', '#c5b1f5', '#a9c6f5', '#a8e6c9', '#f3d39a', '#f5b0a8']
 
@@ -159,4 +186,14 @@ export function attributeLabel(name) {
 export function attributeColor(name, index = 0) {
   if (name && ATTRIBUTE_COLORS[name]) return ATTRIBUTE_COLORS[name]
   return ATTRIBUTE_FALLBACK_COLORS[index % ATTRIBUTE_FALLBACK_COLORS.length]
+}
+
+export function attributeMeta(name, index = 0) {
+  if (name && DOMAIN_META[name]) return DOMAIN_META[name]
+  return {
+    label: attributeLabel(name),
+    hint: '',
+    color: attributeColor(name, index),
+    icon: 'Mind',
+  }
 }

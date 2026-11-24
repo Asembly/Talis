@@ -49,8 +49,8 @@ export const ACHIEVEMENTS = [
   {
     code: 'STRONG_SIDE',
     name: 'Сильная сторона',
-    description: 'Прокачать любой атрибут до 5 уровня',
-    metric: 'maxAttributeLevel',
+    description: 'Прокачать любую грань до 5 уровня',
+    metric: 'maxDomainLevel',
     goal: 5,
     unit: 'ур.',
     icon: 'bolt',
@@ -76,8 +76,8 @@ export const ACHIEVEMENTS = [
   {
     code: 'HARMONY',
     name: 'Гармония',
-    description: 'Поднять все атрибуты минимум до 2 уровня',
-    metric: 'minAttributeLevel',
+    description: 'Поднять все грани минимум до 2 уровня',
+    metric: 'minDomainLevel',
     goal: 2,
     unit: 'ур.',
     icon: 'balance',
@@ -98,16 +98,16 @@ export function buildAchievementStats({ tasks = [], sessions = [], profile = nul
   const canceledTasks = tasks.filter((task) => task.status === 'CANCELED').length
   const totalMinutes = sessions.reduce((sum, session) => sum + (Number(session.durationInMin) || 0), 0)
   const levels = attributes.map((attribute) => Number(attribute.level) || 0)
-  const maxAttributeLevel = levels.length ? Math.max(...levels) : 0
-  const minAttributeLevel = levels.length ? Math.min(...levels) : 0
+  const maxDomainLevel = levels.length ? Math.max(...levels) : 0
+  const minDomainLevel = levels.length ? Math.min(...levels) : 0
 
   return {
     doneTasks,
     canceledTasks,
     totalMinutes,
     profileLevel: Number(profile?.level) || 0,
-    maxAttributeLevel,
-    minAttributeLevel,
+    maxDomainLevel,
+    minDomainLevel,
     disciplineScore: canceledTasks === 0 ? doneTasks : 0,
   }
 }

@@ -4,6 +4,7 @@ import {
   CheckIcon,
   CloseIcon,
   ClockIcon,
+  DomainIcon,
   PlayIcon,
   StopIcon,
 } from './icons'
@@ -129,6 +130,19 @@ export default function TaskCard({
           ) : null}
 
           <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {task.domain ? (
+              <span
+                className="chip"
+                style={{
+                  color: task.domain.color,
+                  backgroundColor: `color-mix(in srgb, ${task.domain.color} 14%, transparent)`,
+                }}
+              >
+                <DomainIcon name={task.domain.name} size={10} />
+                {task.domain.label}
+              </span>
+            ) : null}
+
             <span className={status.chip}>{status.label}</span>
             <span className={difficulty.chip}>{difficulty.label}</span>
 

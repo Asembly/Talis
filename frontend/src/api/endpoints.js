@@ -65,11 +65,6 @@ export const sessionApi = {
     active: (profileId) => client.get(`/session/get/active/${profileId}`),
 }
 
-export const actionApi = {
-    list: () => client.get('/action/get'),
-    create: (payload) => client.post('/action/create', payload),
-}
-
 export const tagApi = {
     list: () => client.get('/tag/get'),
     byId: (id) => client.get(`/tag/get/${id}`),

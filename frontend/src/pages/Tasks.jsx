@@ -1,11 +1,9 @@
 import { useMemo, useState } from 'react'
 import TaskCard from '../components/TaskCard'
 import TaskFormModal from '../components/TaskFormModal'
-import LibraryModal from '../components/LibraryModal'
 import ConfirmDialog from '../components/ConfirmDialog'
 import EmptyState from '../components/EmptyState'
 import {
-    LayersIcon,
     PlusIcon,
     RefreshIcon,
     SearchIcon,
@@ -16,7 +14,7 @@ import { useProfileStore } from '../stores/profileStore'
 import { useSessionStore } from '../stores/sessionStore'
 import { useTaskStore } from '../stores/taskStore'
 import { notify } from '../stores/toastStore'
-import { DIFFICULTY_FILTERS, STATUS_FILTERS, tagColorHex } from '../lib/meta'
+import { DIFFICULTY_FILTERS, STATUS_FILTERS, attributeColor, attributeLabel, tagColorHex } from '../lib/meta'
 import { getErrorMessage } from '../api/client'
 import { plural } from '../lib/format'
 
@@ -25,7 +23,6 @@ export default function Tasks() {
     const attributes = useProfileStore((state) => state.attributes)
 
     const tasks = useTaskStore((state) => state.tasks)
-    const actions = useTaskStore((state) => state.actions)
     const tags = useTaskStore((state) => state.tags)
     const pendingTaskId = useTaskStore((state) => state.pendingTaskId)
     const status = useTaskStore((state) => state.status)
@@ -36,15 +33,18 @@ export default function Tasks() {
     const [query, setQuery] = useState('')
     const [statusFilter, setStatusFilter] = useState('ALL')
     const [difficultyFilter, setDifficultyFilter] = useState('ALL')
+    const [domainFilter, setDomainFilter] = useState('ALL')
     const [tagFilter, setTagFilter] = useState('ALL')
 
     const [formOpen, setFormOpen] = useState(false)
-    const [libraryOpen, setLibraryOpen] = useState(false)
     const [cancelTarget, setCancelTarget] = useState(null)
     const [cancelBusy, setCancelBusy] = useState(false)
 
     const decorated = useMemo(() => {
         const byId = new Map(tags.map((tag) => [Number(tag.id), tag]))
+        const domainById = new Map(
+            attributes.map((attribute) => [Number(attribute.attributeId ?? attribute.id), attribute]),
+        )
 
         return tasks.map((task) => {
             const ids = Array.isArray(task.tagsId) ? task.tagsId : []
@@ -53,9 +53,21 @@ export default function Tasks() {
                 .filter(Boolean)
                 .map((tag) => ({ ...tag, hex: tagColorHex(tag.color) }))
 
-            return { ...task, tags: taskTags }
+            const domainAttribute = domainById.get(Number(task.attributeId))
+
+            return {
+                ...task,
+                tags: taskTags,
+                domain: domainAttribute
+                    ? {
+                          name: domainAttribute.name,
+                          label: attributeLabel(domainAttribute.name),
+                          color: attributeColor(domainAttribute.name),
+                      }
+                    : null,
+            }
         })
-    }, [tasks, tags])
+    }, [tasks, tags, attributes])
 
     const filtered = useMemo(() => {
         const needle = query.trim().toLowerCase()
@@ -63,6 +75,7 @@ export default function Tasks() {
         return decorated.filter((task) => {
             if (statusFilter !== 'ALL' && task.status !== statusFilter) return false
             if (difficultyFilter !== 'ALL' && task.difficulty !== difficultyFilter) return false
+            if (domainFilter !== 'ALL' && Number(task.attributeId) !== Number(domainFilter)) return false
             if (tagFilter !== 'ALL' && !task.tags.some((tag) => Number(tag.id) === Number(tagFilter))) {
                 return false
             }
@@ -72,7 +85,7 @@ export default function Tasks() {
                 String(task.description || '').toLowerCase().includes(needle)
             )
         })
-    }, [decorated, query, statusFilter, difficultyFilter, tagFilter])
+    }, [decorated, query, statusFilter, difficultyFilter, domainFilter, tagFilter])
 
     const activeCount = tasks.filter(
         (task) => task.status === 'OPEN' || task.status === 'IN_PROGRESS',
@@ -114,12 +127,6 @@ export default function Tasks() {
 
         notify('Тег добавлен', 'success')
         return resolved
-    }
-
-    async function handleCreateAction(payload) {
-        const action = await useTaskStore.getState().createAction(payload)
-        notify('Действие добавлено', 'success')
-        return action
     }
 
     async function handleStart(task) {
@@ -190,6 +197,7 @@ export default function Tasks() {
     const filtersActive =
         statusFilter !== 'ALL' ||
         difficultyFilter !== 'ALL' ||
+        domainFilter !== 'ALL' ||
         tagFilter !== 'ALL' ||
         query.trim() !== ''
 
@@ -211,14 +219,6 @@ export default function Tasks() {
                     </div>
 
                     <div className="ml-auto flex items-center gap-2">
-                        <button
-                            type="button"
-                            className="btn btn-secondary btn-sm"
-                            onClick={() => setLibraryOpen(true)}
-                        >
-                            <LayersIcon size={13} />
-                            Действия
-                        </button>
                         <button
                             type="button"
                             className="btn btn-primary btn-sm"
@@ -267,6 +267,23 @@ export default function Tasks() {
                                 {filter.label}
                             </option>
                         ))}
+                    </select>
+
+                    <select
+                        value={domainFilter}
+                        onChange={(event) => setDomainFilter(event.target.value)}
+                        className="input h-9 w-[140px] text-[11px]"
+                        aria-label="Грань"
+                    >
+                        <option value="ALL">Все грани</option>
+                        {attributes.map((attribute) => {
+                            const id = attribute.attributeId ?? attribute.id
+                            return (
+                                <option key={id} value={id}>
+                                    {attributeLabel(attribute.name)}
+                                </option>
+                            )
+                        })}
                     </select>
 
                     <span className="ml-auto text-[10.5px]" style={{ color: 'var(--c-muted)' }}>
@@ -343,6 +360,7 @@ export default function Tasks() {
                                 setQuery('')
                                 setStatusFilter('ALL')
                                 setDifficultyFilter('ALL')
+                                setDomainFilter('ALL')
                                 setTagFilter('ALL')
                             }}
                         >
@@ -373,21 +391,9 @@ export default function Tasks() {
                 open={formOpen}
                 onClose={() => setFormOpen(false)}
                 onSubmit={handleCreate}
-                actions={actions}
+                attributes={attributes}
                 tags={tags}
                 onCreateTag={handleCreateTag}
-                onOpenLibrary={() => {
-                    setFormOpen(false)
-                    setLibraryOpen(true)
-                }}
-            />
-
-            <LibraryModal
-                open={libraryOpen}
-                onClose={() => setLibraryOpen(false)}
-                attributes={attributes}
-                actions={actions}
-                onCreateAction={handleCreateAction}
             />
 
             <ConfirmDialog

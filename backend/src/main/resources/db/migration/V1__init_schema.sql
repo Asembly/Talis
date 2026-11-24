@@ -30,7 +30,6 @@ CREATE TABLE attribute (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(255) NOT NULL UNIQUE,
     description VARCHAR(255),
-    level_coefficient NUMERIC(10, 4) NOT NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
@@ -43,23 +42,6 @@ CREATE TABLE profile_attributes (
     next_level_up NUMERIC(19, 2) NOT NULL DEFAULT 100.00,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     CONSTRAINT uk_profile_attribute UNIQUE (profile_id, attribute_id)
-);
-
-CREATE TABLE action (
-    id BIGSERIAL PRIMARY KEY,
-    name VARCHAR(255) NOT NULL,
-    description VARCHAR(255),
-    base_xp NUMERIC(10, 2) NOT NULL DEFAULT 10.00,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
-);
-
-CREATE TABLE action_attributes (
-    id BIGSERIAL PRIMARY KEY,
-    action_id BIGINT NOT NULL REFERENCES action(id) ON DELETE CASCADE,
-    attribute_id BIGINT NOT NULL REFERENCES attribute(id) ON DELETE CASCADE,
-    weight NUMERIC(10, 4) NOT NULL,
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    CONSTRAINT uk_action_attribute UNIQUE (action_id, attribute_id)
 );
 
 CREATE TABLE tag (
@@ -81,7 +63,7 @@ CREATE TABLE task (
     finished_at TIMESTAMP,
     scheduled_at TIMESTAMP,
     profile_id BIGINT NOT NULL REFERENCES profile(id) ON DELETE CASCADE,
-    action_id BIGINT REFERENCES action(id) ON DELETE SET NULL,
+    attribute_id BIGINT REFERENCES attribute(id) ON DELETE SET NULL,
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 

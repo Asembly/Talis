@@ -5,11 +5,11 @@ package asembly.talis.common.enums;
  */
 public enum Difficulty {
 
-    EASY(0.1),
-    MEDIUM(0.5),
-    HARD(0.75),
-    EXTRA_HARD(0.80),
-    INSANE(1.0);
+    EASY(0.8),
+    MEDIUM(1.0),
+    HARD(1.3),
+    EXTRA_HARD(1.6),
+    INSANE(2.0);
 
     private final double multiplier;
 
