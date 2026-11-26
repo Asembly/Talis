@@ -31,8 +31,8 @@
 Нужен только Docker.
 
 ```bash
-git clone https://github.com/Asembly/Ember.git
-cd Ember
+git clone https://github.com/Asembly/Talis.git
+cd Talis 
 cp .env.example .env     # и обязательно поменяйте JWT_SECRET_KEY
 docker compose up --build -d
 ```
