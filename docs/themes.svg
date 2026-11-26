@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Три темы оформления: Ember, Pick Me и Toon">
+  <g font-family="Inter, system-ui, sans-serif">
+
+    <!-- Ember -->
+    <g>
+      <rect x="40" y="40" width="360" height="340" rx="24" fill="#27272A"/>
+      <text x="76" y="96" font-family="Unbounded, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FFF7ED">Ember</text>
+      <text x="76" y="126" font-size="15" fill="#9CA3AF">Графит, лиловый свет, острые акценты</text>
+
+      <rect x="76" y="164" width="288" height="104" rx="16" fill="#18181B"/>
+      <text x="96" y="200" font-size="14" fill="#9CA3AF">Поверхность</text>
+      <text x="96" y="240" font-family="Unbounded, Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#D9F99D">+240 XP</text>
+
+      <circle cx="94" cy="312" r="14" fill="#A78BFA"/>
+      <circle cx="134" cy="312" r="14" fill="#D9F99D"/>
+      <circle cx="174" cy="312" r="14" fill="#FDBA74"/>
+      <circle cx="214" cy="312" r="14" fill="#F87171"/>
+      <circle cx="254" cy="312" r="14" fill="#FFF7ED"/>
+
+      <text x="76" y="362" font-size="13" fill="#9CA3AF">radius 16 · без теней · Unbounded</text>
+    </g>
+
+    <!-- Pick Me -->
+    <g>
+      <rect x="420" y="40" width="360" height="340" rx="28" fill="#FFF0F5"/>
+      <text x="456" y="96" font-family="Comfortaa, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#5D2A42">Pick Me</text>
+      <text x="456" y="126" font-size="15" fill="#9B6A7C">Розовый, милый и мягкий</text>
+
+      <rect x="456" y="164" width="288" height="104" rx="20" fill="#FFFFFF" style="filter: drop-shadow(0 4px 16px rgba(93,42,66,0.08))"/>
+      <text x="476" y="200" font-size="14" fill="#9B6A7C">Поверхность</text>
+      <text x="476" y="240" font-family="Comfortaa, Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#FF69B4">+240 XP</text>
+
+      <circle cx="474" cy="312" r="14" fill="#FF69B4"/>
+      <circle cx="514" cy="312" r="14" fill="#FF85A2"/>
+      <circle cx="554" cy="312" r="14" fill="#FFB6C1"/>
+      <circle cx="594" cy="312" r="14" fill="#E63946"/>
+      <circle cx="634" cy="312" r="14" fill="#5D2A42"/>
+
+      <text x="456" y="362" font-size="13" fill="#9B6A7C">radius 20 · мягкая тень · Comfortaa</text>
+    </g>
+
+    <!-- Toon -->
+    <g>
+      <rect x="800" y="40" width="360" height="340" rx="30" fill="#FFF4E0" stroke="#22314A" stroke-width="2"/>
+      <text x="836" y="96" font-family="Baloo 2, Inter, system-ui, sans-serif" font-size="32" font-weight="800" fill="#22314A">Toon</text>
+      <text x="836" y="126" font-size="14.5" fill="#7A6549">Контур, толстые тени, солнце</text>
+
+      <rect x="836" y="164" width="288" height="104" rx="22" fill="#FFFFFF" stroke="#22314A" stroke-width="2" style="filter: drop-shadow(4px 4px 0 #22314A)"/>
+      <text x="858" y="200" font-size="14" fill="#7A6549">Поверхность</text>
+      <text x="858" y="240" font-family="Baloo 2, Inter, system-ui, sans-serif" font-size="28" font-weight="800" fill="#F55A28">+240 XP</text>
+
+      <circle cx="854" cy="312" r="14" fill="#F55A28" stroke="#22314A" stroke-width="2"/>
+      <circle cx="894" cy="312" r="14" fill="#FFD23F" stroke="#22314A" stroke-width="2"/>
+      <circle cx="934" cy="312" r="14" fill="#A0E7E5" stroke="#22314A" stroke-width="2"/>
+      <circle cx="974" cy="312" r="14" fill="#178049" stroke="#22314A" stroke-width="2"/>
+      <circle cx="1014" cy="312" r="14" fill="#C9361F" stroke="#22314A" stroke-width="2"/>
+
+      <text x="836" y="362" font-size="13" font-weight="600" fill="#7A6549">radius 22 · контур 2px · Baloo 2</text>
+    </g>
+  </g>
+</svg>

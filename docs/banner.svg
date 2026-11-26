@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="talis — трекер задач с прокачкой персонажа">
+  <rect width="1200" height="360" rx="28" fill="#18181B"/>
+
+  <text x="64" y="150" font-family="Unbounded, Inter, system-ui, sans-serif" font-size="104" font-weight="800" fill="#FFF7ED" letter-spacing="-3">talis</text>
+  <text x="68" y="206" font-family="Inter, system-ui, sans-serif" font-size="25" fill="#9CA3AF">трекер задач с прокачкой персонажа</text>
+
+  <g font-family="Inter, system-ui, sans-serif">
+    <rect x="68" y="244" width="150" height="40" rx="12" fill="#3F3F46"/>
+    <circle cx="90" cy="264" r="5" fill="#D9F99D"/>
+    <text x="104" y="270" font-size="16" fill="#FFF7ED">XP и уровни</text>
+
+    <rect x="230" y="244" width="168" height="40" rx="12" fill="#3F3F46"/>
+    <circle cx="252" cy="264" r="5" fill="#A78BFA"/>
+    <text x="266" y="270" font-size="16" fill="#FFF7ED">пять граней</text>
+
+    <rect x="410" y="244" width="150" height="40" rx="12" fill="#3F3F46"/>
+    <circle cx="432" cy="264" r="5" fill="#FDBA74"/>
+    <text x="446" y="270" font-size="16" fill="#FFF7ED">достижения</text>
+  </g>
+
+  <g>
+    <rect x="760" y="52" width="376" height="256" rx="24" fill="#27272A"/>
+
+    <rect x="788" y="80" width="150" height="92" rx="16" fill="#18181B"/>
+    <circle cx="812" cy="104" r="7" fill="#A78BFA"/>
+    <text x="828" y="110" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FFF7ED">Ember</text>
+    <text x="812" y="140" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9CA3AF">графит и лиловый</text>
+
+    <rect x="952" y="80" width="156" height="92" rx="20" fill="#FFF0F5"/>
+    <circle cx="976" cy="104" r="7" fill="#FF69B4"/>
+    <text x="992" y="110" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#5D2A42">Pick Me</text>
+    <text x="976" y="140" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#9B6A7C">розовый и мягкий</text>
+
+    <rect x="788" y="188" width="320" height="92" rx="22" fill="#FFF4E0" stroke="#22314A" stroke-width="2"/>
+    <circle cx="812" cy="212" r="7" fill="#F55A28"/>
+    <text x="828" y="218" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#22314A">Toon</text>
+    <text x="812" y="248" font-family="Inter, system-ui, sans-serif" font-size="13" fill="#7A6549">мультяшный, с контуром</text>
+    <rect x="1024" y="204" width="64" height="24" rx="12" fill="#FFD23F"/>
+  </g>
+</svg>
