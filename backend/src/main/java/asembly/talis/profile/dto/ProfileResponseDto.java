@@ -6,5 +6,5 @@ import java.math.BigDecimal;
  * ProfileResponseDto
  */
 public record ProfileResponseDto(Long id, String nickname, Integer level, Integer currentXp,
-        BigDecimal nextLevelUp) {
+        BigDecimal nextLevelUp, String avatarUrl) {
 }

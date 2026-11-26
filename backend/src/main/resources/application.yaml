@@ -32,6 +32,8 @@ application:
       expiration: ${JWT_EXPIRATION}
       refresh-token:
         expiration: ${JWT_TOKEN_EXPIRATION}
+storage:
+  location: uploads
 
 logging:
   level:

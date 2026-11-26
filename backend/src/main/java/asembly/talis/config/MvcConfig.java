@@ -1,23 +1,33 @@
 package asembly.talis.config;
 
+import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Locale;
 
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.CacheControl;
 import org.springframework.validation.beanvalidation.LocalValidatorFactoryBean;
 import org.springframework.web.servlet.LocaleResolver;
 import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.i18n.CookieLocaleResolver;
 import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 
 /**
- * I18nConfig
+ * MvcConfig
  */
 @Configuration
-public class I18nConfig implements WebMvcConfigurer {
+public class MvcConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        registry.addResourceHandler("/files/**")
+                .addResourceLocations("file:" + Paths.get("uploads").toAbsolutePath() + "/")
+                .setCacheControl(CacheControl.maxAge(Duration.ZERO)); // Отключаем кэш
+    }
 
     @Bean
     public LocaleResolver localeResolver() {
@@ -45,4 +55,5 @@ public class I18nConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(localeChangeInterceptor());
     }
+
 }

@@ -11,5 +11,6 @@ import asembly.talis.profile.dto.ProfileResponseDto;
 @Mapper(componentModel = "spring")
 public interface ProfileMapper {
     @Mapping(source = "user.nickname", target = "nickname")
+    @Mapping(source = "user.avatarUrl", target = "avatarUrl")
     ProfileResponseDto toProfileResponseDto(Profile profile);
 }

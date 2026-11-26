@@ -20,6 +20,10 @@ spring:
   mvc:
     servlet:
       path: /api/v1
+  web:
+    resources:
+      cache:
+        period: 0
   messages:
     basename: i18n/messages
     encoding: UTF-8

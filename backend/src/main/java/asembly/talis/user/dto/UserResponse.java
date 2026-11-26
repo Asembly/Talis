@@ -3,5 +3,5 @@ package asembly.talis.user.dto;
 /**
  * UserResponse
  */
-public record UserResponse(Long id, String nickname, String email, String password) {
+public record UserResponse(Long id, String nickname, String email, String password, String avatarUrl) {
 }

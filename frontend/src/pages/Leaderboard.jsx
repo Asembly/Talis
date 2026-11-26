@@ -1,13 +1,10 @@
 import { useEffect, useMemo } from 'react'
 import EmptyState from '../components/EmptyState'
 import Skeleton from '../components/Skeleton'
+import Avatar from '../components/Avatar'
 import { AlertIcon, CrownIcon, RefreshIcon } from '../components/icons'
 import { useLeaderboardStore } from '../stores/leaderboardStore'
 import { formatXp, plural } from '../lib/format'
-
-function initialOf(nickname) {
-  return String(nickname || '').trim().charAt(0).toUpperCase() || '?'
-}
 
 function rankStyle(rank) {
   if (rank === 1) {
@@ -179,16 +176,16 @@ export default function Leaderboard() {
                     </span>
 
                     <span
-                      className="flex h-10 w-10 shrink-0 items-center justify-center text-[13px] font-bold"
+                      className="shrink-0"
                       style={{
                         borderRadius: 'calc(var(--radius-sm, 12px) * 0.9)',
-                        backgroundColor:
-                          rank === 1 ? 'var(--c-accent)' : 'color-mix(in srgb, var(--c-ink) 7%, transparent)',
-                        color: rank === 1 ? 'var(--c-accent-ink)' : 'var(--c-ink)',
+                        boxShadow:
+                          rank === 1
+                            ? '0 0 0 2px color-mix(in srgb, var(--c-accent) 55%, transparent)'
+                            : 'none',
                       }}
-                      aria-hidden="true"
                     >
-                      {initialOf(user.nickname)}
+                      <Avatar src={user.avatarUrl} name={user.nickname} size={40} />
                     </span>
 
                     <div className="min-w-0 flex-1">

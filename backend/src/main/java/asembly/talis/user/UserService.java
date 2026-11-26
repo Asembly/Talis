@@ -5,11 +5,14 @@ import java.security.Principal;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import asembly.talis.common.exception.AlreadyExistsException;
 import asembly.talis.common.exception.NotFoundException;
 import asembly.talis.profile.ProfileService;
+import asembly.talis.storage.StorageService;
 import asembly.talis.user.dto.ChangePasswordRequest;
+import asembly.talis.user.dto.UserResponse;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
@@ -22,10 +25,12 @@ import lombok.RequiredArgsConstructor;
 public class UserService {
 
     private final UserRepository userRepository;
+    private final UserMapper userMapper;
     private final ProfileService profileService;
 
     private final PasswordEncoder passwordEncoder;
     private final UserRepository repository;
+    private final StorageService storageService;
 
     public User create(User user) {
         if (userRepository.findByEmail(user.getEmail()).isPresent()) {
@@ -47,6 +52,11 @@ public class UserService {
                 () -> new NotFoundException("User", "email", email));
     }
 
+    public User getEntityById(Long id) {
+        return userRepository.findById(id).orElseThrow(
+                () -> new NotFoundException("User", "id", id));
+    }
+
     public void changePassword(ChangePasswordRequest request, Principal connectedUser) {
 
         var user = (User) ((UsernamePasswordAuthenticationToken) connectedUser).getPrincipal();
@@ -60,6 +70,37 @@ public class UserService {
 
         user.setPassword(passwordEncoder.encode(request.newPassword()));
         repository.save(user);
+    }
+
+    public UserResponse uploadAvatar(Long userId, MultipartFile file) {
+        var user = getEntityById(userId);
+        String oldAvatar = user.getAvatarUrl();
+
+        var avatarUrl = storageService.store(file);
+
+        user.setAvatarUrl(avatarUrl);
+
+        userRepository.save(user);
+
+        if (oldAvatar != null)
+            storageService.delete(oldAvatar);
+
+        return userMapper.toUserResponse(user);
+    }
+
+    public UserResponse removeAvatar(Long userId) {
+        var user = getEntityById(userId);
+
+        if (user.getAvatarUrl() == null)
+            throw new NotFoundException("Avatar", "filename", user.getAvatarUrl());
+
+        storageService.delete(user.getAvatarUrl());
+
+        user.setAvatarUrl(null);
+
+        userRepository.save(user);
+
+        return userMapper.toUserResponse(user);
     }
 
 }

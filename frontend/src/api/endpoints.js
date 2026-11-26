@@ -5,27 +5,6 @@ import client from './client'
  * AuthenticationController to `/api/v1/auth`, so the real auth prefix depends on
  * the deployment. Try the servlet-relative path first, then the doubled one.
  */
-const AUTH_PREFIXES = ['/auth', '/api/v1/auth']
-
-async function authRequest(path, { method = 'post', data, headers } = {}) {
-    let lastError = null
-
-    for (const prefix of AUTH_PREFIXES) {
-        try {
-            return await client.request({ url: `${prefix}${path}`, method, data, headers })
-        } catch (error) {
-            const status = error?.response?.status
-            if (status === 404 || status === 405) {
-                lastError = error
-                continue
-            }
-            throw error
-        }
-    }
-
-    throw lastError || new Error('Authentication endpoint is unreachable')
-}
-
 export const authApi = {
     login: (payload) => client.post('/auth/authenticate', payload),
     register: (payload) => client.post('/auth/register', payload),
@@ -42,6 +21,22 @@ export const profileApi = {
     attributes: (id) => client.get(`/profile/get/${id}/attribute`),
     getLeaderboard: (page = 0, limit = 10) =>
         client.get('/profile/get/leaderboard', { params: { page, limit } }),
+}
+
+export const userApi = {
+    // The endpoint resolves the user from the JWT principal; multipart carries a
+    // single `file` part. Content-Type is left to the browser so it can add the
+    // multipart boundary.
+    uploadAvatar: (file) => {
+        const form = new FormData()
+        form.append('file', file)
+
+        return client.patch('/users/avatar', form, {
+            headers: { 'Content-Type': undefined },
+            transformRequest: [(data) => data],
+        })
+    },
+    removeAvatar: () => client.delete('/users/avatar'),
 }
 
 export const taskApi = {

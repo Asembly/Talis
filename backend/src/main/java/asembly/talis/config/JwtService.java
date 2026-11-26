@@ -61,6 +61,7 @@ public class JwtService {
                 .subject(userDetails.getEmail())
                 .claim("user_id", userDetails.getId())
                 .claim("nickname", userDetails.getNickname())
+                // .claim("avatar", userDetails.getAvatarUrl())
                 .issuedAt(new Date(System.currentTimeMillis()))
                 .expiration(new Date(System.currentTimeMillis() + expiration))
                 .signWith(getSignInKey())

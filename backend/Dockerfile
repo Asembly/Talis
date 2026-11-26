@@ -16,10 +16,14 @@ WORKDIR /app
 
 RUN addgroup -S app && adduser -S app -G app
 
+RUN mkdir -p /app/uploads && chown -R app:app /app/uploads
+
 COPY --from=build /app/app.jar app.jar
+
+RUN chown app:app app.jar
 
 USER app
 
 EXPOSE 8080
 
-ENTRYPOINT ["java", "-jar", "/app/app.jar"]
+ENTRYPOINT ["java", "-jar", "app.jar"]

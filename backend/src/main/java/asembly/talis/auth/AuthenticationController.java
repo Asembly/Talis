@@ -1,9 +1,7 @@
 package asembly.talis.auth;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import jakarta.validation.Valid;
-import lombok.RequiredArgsConstructor;
+import java.io.IOException;
+
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,8 +11,10 @@ import org.springframework.web.bind.annotation.RestController;
 import asembly.talis.auth.dto.AuthenticationRequest;
 import asembly.talis.auth.dto.AuthenticationResponse;
 import asembly.talis.auth.dto.RegisterRequest;
-
-import java.io.IOException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("auth")

@@ -1,8 +1,10 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import ThemeSwitcher from './ThemeSwitcher'
 import Toasts from './Toasts'
 import ProgressBar from './ProgressBar'
+import Avatar from './Avatar'
+import ProfileModal from './ProfileModal'
 import {
   AlertIcon,
   ArrowRightIcon,
@@ -10,6 +12,7 @@ import {
   DashboardIcon,
   FlameIcon,
   HistoryIcon,
+  PencilIcon,
   RefreshIcon,
   SparkIcon,
   TasksIcon,
@@ -103,6 +106,7 @@ function BootScreen() {
 
 export default function AppLayout() {
   const location = useLocation()
+  const [profileOpen, setProfileOpen] = useState(false)
 
   const status = useProfileStore((state) => state.status)
   const error = useProfileStore((state) => state.error)
@@ -208,7 +212,6 @@ export default function AppLayout() {
   const currentXp = Number(profile.currentXp) || 0
   const nextLevelUp = Number(profile.nextLevelUp) || 0
   const percent = percentOf(currentXp, nextLevelUp)
-  const initial = nickname.trim().charAt(0).toUpperCase() || 'T'
   const activeCount = tasks.filter(
     (task) => task.status === 'OPEN' || task.status === 'IN_PROGRESS',
   ).length
@@ -300,16 +303,27 @@ export default function AppLayout() {
             style={{ borderRadius: 'var(--radius)', backgroundColor: 'var(--c-raised)' }}
           >
             <div className="flex items-center gap-2.5">
-              <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center text-[13px] font-bold"
-                style={{
-                  borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
-                  backgroundColor: 'var(--c-accent-soft)',
-                  color: 'var(--c-accent)',
-                }}
+              <button
+                type="button"
+                onClick={() => setProfileOpen(true)}
+                className="group relative shrink-0 cursor-pointer overflow-hidden"
+                style={{ borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)' }}
+                aria-label="Открыть профиль и сменить аватар"
+                title="Профиль"
               >
-                {initial}
-              </span>
+                <Avatar src={profile.avatarUrl} name={nickname} size={36} />
+                <span
+                  className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
+                  style={{
+                    borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
+                    backgroundColor: 'color-mix(in srgb, var(--c-canvas) 62%, transparent)',
+                    color: 'var(--c-ink)',
+                  }}
+                  aria-hidden="true"
+                >
+                  <PencilIcon size={13} />
+                </span>
+              </button>
               <div className="min-w-0 flex-1 leading-tight">
                 <p className="truncate text-[12px] font-semibold text-ink">{nickname}</p>
                 <p className="mt-0.5 text-[10px] text-muted">
@@ -369,6 +383,16 @@ export default function AppLayout() {
               {level} ур.
             </span>
 
+            <button
+              type="button"
+              onClick={() => setProfileOpen(true)}
+              className="shrink-0 cursor-pointer transition hover:opacity-85"
+              aria-label="Открыть профиль"
+              title="Профиль"
+            >
+              <Avatar src={profile.avatarUrl} name={nickname} size={28} />
+            </button>
+
             <div className="lg:hidden">
               <ThemeSwitcher compact />
             </div>
@@ -408,6 +432,7 @@ export default function AppLayout() {
         </main>
       </div>
 
+      <ProfileModal open={profileOpen} onClose={() => setProfileOpen(false)} />
       <Toasts />
     </div>
   )
