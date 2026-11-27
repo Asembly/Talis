@@ -4,6 +4,7 @@ import java.nio.file.Paths;
 import java.time.Duration;
 import java.util.Locale;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.MessageSource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -22,11 +23,16 @@ import org.springframework.web.servlet.i18n.LocaleChangeInterceptor;
 @Configuration
 public class MvcConfig implements WebMvcConfigurer {
 
+    @Value("${storage.location}")
+    private String storageLocation;
+
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {
+        String locationUri = Paths.get(storageLocation).toAbsolutePath().toUri().toString();
+
         registry.addResourceHandler("/files/**")
-                .addResourceLocations("file:" + Paths.get("uploads").toAbsolutePath() + "/")
-                .setCacheControl(CacheControl.maxAge(Duration.ZERO)); // Отключаем кэш
+                .addResourceLocations(locationUri)
+                .setCacheControl(CacheControl.maxAge(Duration.ZERO));
     }
 
     @Bean

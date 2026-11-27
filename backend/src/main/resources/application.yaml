@@ -33,7 +33,7 @@ application:
       refresh-token:
         expiration: ${JWT_TOKEN_EXPIRATION}
 storage:
-  location: uploads
+  location: /app/uploads
 
 logging:
   level:

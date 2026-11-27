@@ -82,7 +82,7 @@ public class UserService {
 
         userRepository.save(user);
 
-        if (oldAvatar != null)
+        if (oldAvatar != null && storageService.isExist(oldAvatar))
             storageService.delete(oldAvatar);
 
         return userMapper.toUserResponse(user);

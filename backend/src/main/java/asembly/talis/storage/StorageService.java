@@ -25,4 +25,6 @@ public interface StorageService {
 
     void delete(String filename);
 
+    boolean isExist(String filename);
+
 }

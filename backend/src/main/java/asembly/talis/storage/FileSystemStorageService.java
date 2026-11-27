@@ -72,15 +72,10 @@ public class FileSystemStorageService implements StorageService {
                     Paths.get(filename))
                     .normalize().toAbsolutePath();
 
-            log.info(destinationFile.getParent().toString());
-            log.info(this.rootLocation.toAbsolutePath().toString());
-
             if (!destinationFile.getParent().equals(this.rootLocation.toAbsolutePath())) {
                 throw new StorageException(
                         "Cannot delete file outside current directory.");
             }
-
-            log.info(destinationFile.toString());
 
             if (!Files.exists(destinationFile)) {
                 log.warn("File not found for deletion: {}", destinationFile);
@@ -110,6 +105,18 @@ public class FileSystemStorageService implements StorageService {
     @Override
     public Path load(String filename) {
         return rootLocation.resolve(filename);
+    }
+
+    @Override
+    public boolean isExist(String filename) {
+        Path destinationFile = this.rootLocation.resolve(
+                Paths.get(filename))
+                .normalize().toAbsolutePath();
+
+        if (!Files.exists(destinationFile))
+            return false;
+
+        return true;
     }
 
     @Override
