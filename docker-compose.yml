@@ -26,6 +26,8 @@ services:
       dockerfile: Dockerfile
     container_name: talis-backend
     restart: unless-stopped
+    volumes: 
+      - app_uploads:/app/uploads
     env_file:
       - .env
     depends_on:
@@ -67,3 +69,4 @@ services:
 
 volumes:
   db-data:
+  app_uploads:
