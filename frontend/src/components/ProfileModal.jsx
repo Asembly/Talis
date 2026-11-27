@@ -164,7 +164,7 @@ export default function ProfileModal({ open, onClose }) {
           aria-label={profile?.avatarUrl ? 'Сменить аватар' : 'Добавить аватар'}
           title={profile?.avatarUrl ? 'Сменить аватар' : 'Добавить аватар'}
         >
-          <Avatar src={avatarSrc} name={nickname} size={112} />
+          <Avatar src={avatarSrc} name={nickname} size="lg" />
 
           <span
             className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -187,8 +187,8 @@ export default function ProfileModal({ open, onClose }) {
           onChange={handleFile}
         />
 
-        <p className="mt-3 text-[14px] font-semibold text-ink">{nickname}</p>
-        <p className="mt-0.5 text-[10.5px] text-muted">
+        <p className="mt-3 text-140 font-semibold text-ink">{nickname}</p>
+        <p className="mt-0.5 text-105 text-muted">
           {level} {plural(level, 'уровень', 'уровня', 'уровней')} · {formatXp(currentXp)} /{' '}
           {formatXp(nextLevelUp) || '—'} XP
         </p>
@@ -203,10 +203,10 @@ export default function ProfileModal({ open, onClose }) {
           {profile?.avatarUrl ? 'Сменить фото' : 'Добавить фото'}
         </button>
 
-        <p className="mt-2 text-[10px] text-muted">PNG, JPEG, WebP или GIF · до 1 МБ</p>
+        <p className="mt-2 text-100 text-muted">PNG, JPEG, WebP или GIF · до 1 МБ</p>
 
         {file ? (
-          <p className="mt-2 max-w-full truncate text-[10.5px]" style={{ color: 'var(--c-muted)' }}>
+          <p className="mt-2 max-w-full truncate text-105" style={{ color: 'var(--c-muted)' }}>
             {file.name} · {formatFileSize(file.size)}
           </p>
         ) : null}
@@ -214,7 +214,7 @@ export default function ProfileModal({ open, onClose }) {
         {canRemove ? (
           removeConfirm ? (
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
-              <span className="text-[10.5px] text-muted">Удалить фото?</span>
+              <span className="text-105 text-muted">Удалить фото?</span>
               <button
                 type="button"
                 className="btn btn-danger btn-sm"
@@ -246,7 +246,7 @@ export default function ProfileModal({ open, onClose }) {
 
         {error ? (
           <p
-            className="mt-3 flex w-full items-start gap-2 px-3 py-2 text-left text-[11px] leading-snug"
+            className="mt-3 flex w-full items-start gap-2 px-3 py-2 text-left text-110 leading-snug"
             style={{
               borderRadius: 'var(--radius-sm, 12px)',
               backgroundColor: 'color-mix(in srgb, var(--c-negative) 12%, transparent)',

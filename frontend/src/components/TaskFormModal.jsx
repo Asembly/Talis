@@ -202,7 +202,7 @@ export default function TaskFormModal({
             autoFocus
           />
           {errors.name ? (
-            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>
+            <p className="mt-1.5 text-110" style={{ color: 'var(--c-negative)' }}>
               {errors.name}
             </p>
           ) : null}
@@ -224,14 +224,14 @@ export default function TaskFormModal({
         <div>
           <div className="flex items-center justify-between gap-2">
             <span className="label !mb-0">Грань</span>
-            <span className="text-[9.5px]" style={{ color: 'var(--c-muted)' }}>
+            <span className="text-95" style={{ color: 'var(--c-muted)' }}>
               опыт пойдёт сюда
             </span>
           </div>
 
           {attributes.length === 0 ? (
             <p
-              className="mt-1.5 px-3 py-2.5 text-[11px]"
+              className="mt-1.5 px-3 py-2.5 text-110"
               style={{
                 borderRadius: 'var(--radius-sm, 12px)',
                 backgroundColor: 'var(--c-sunken)',
@@ -255,7 +255,7 @@ export default function TaskFormModal({
                     aria-pressed={active}
                     className="flex items-start gap-2.5 p-2.5 text-left transition"
                     style={{
-                      border: '1px solid',
+                      border: 'var(--border-width, 1px) solid',
                       borderColor: active
                         ? `color-mix(in srgb, ${meta.color} 60%, transparent)`
                         : 'var(--c-line)',
@@ -278,11 +278,11 @@ export default function TaskFormModal({
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <span className="block text-[12px] font-semibold text-ink">{meta.label}</span>
-                      <span className="mt-0.5 block text-[9.5px] leading-snug" style={{ color: 'var(--c-muted)' }}>
+                      <span className="block text-120 font-semibold text-ink">{meta.label}</span>
+                      <span className="mt-0.5 block text-95 leading-snug" style={{ color: 'var(--c-muted)' }}>
                         {meta.hint}
                       </span>
-                      <span className="mt-0.5 block text-[9px] font-semibold" style={{ color: meta.color }}>
+                      <span className="mt-0.5 block text-90 font-semibold" style={{ color: meta.color }}>
                         ур. {Number(attribute.level) || 1}
                       </span>
                     </span>
@@ -297,7 +297,7 @@ export default function TaskFormModal({
           )}
 
           {errors.attributeId ? (
-            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>
+            <p className="mt-1.5 text-110" style={{ color: 'var(--c-negative)' }}>
               {errors.attributeId}
             </p>
           ) : null}
@@ -364,9 +364,9 @@ export default function TaskFormModal({
                     type="button"
                     onClick={() => toggleTag(tag.id)}
                     aria-pressed={selected}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[10.5px] font-medium transition"
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 text-105 font-medium transition"
                     style={{
-                      border: '1px solid',
+                      border: 'var(--border-width, 1px) solid',
                       borderColor: selected ? hex : 'var(--c-line)',
                       borderRadius: 'calc(var(--radius-sm, 12px) * 0.7)',
                       backgroundColor: selected
@@ -382,7 +382,7 @@ export default function TaskFormModal({
               })}
             </div>
           ) : (
-            <p className="mt-1.5 text-[11px] text-muted">Тегов пока нет — создайте первый ниже.</p>
+            <p className="mt-1.5 text-110 text-muted">Тегов пока нет — создайте первый ниже.</p>
           )}
 
           {onCreateTag ? (
@@ -394,7 +394,7 @@ export default function TaskFormModal({
                   style={{ color: 'var(--c-muted)' }}
                 />
                 <input
-                  className="input h-[32px] w-full pl-7 text-[11.5px]"
+                  className="input h-[32px] w-full pl-7 text-115"
                   value={tagName}
                   onChange={(event) => {
                     setTagName(event.target.value)
@@ -448,21 +448,21 @@ export default function TaskFormModal({
           ) : null}
 
           {tagError ? (
-            <p className="mt-1.5 text-[11px]" style={{ color: 'var(--c-negative)' }}>
+            <p className="mt-1.5 text-110" style={{ color: 'var(--c-negative)' }}>
               {tagError}
             </p>
           ) : null}
         </div>
 
         {errors.deadline ? (
-          <p className="text-[11px]" style={{ color: 'var(--c-negative)' }}>
+          <p className="text-110" style={{ color: 'var(--c-negative)' }}>
             {errors.deadline}
           </p>
         ) : null}
 
         {submitError ? (
           <p
-            className="flex items-start gap-2 px-3 py-2 text-[11px] leading-snug"
+            className="flex items-start gap-2 px-3 py-2 text-110 leading-snug"
             style={{
               borderRadius: 'var(--radius-sm, 12px)',
               backgroundColor: 'color-mix(in srgb, var(--c-negative) 12%, transparent)',

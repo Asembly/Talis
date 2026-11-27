@@ -97,8 +97,8 @@ function BootScreen() {
         >
           <SparkIcon size={24} />
         </div>
-        <p className="display mt-5 text-[15px] font-semibold text-ink">Загружаем профиль…</p>
-        <p className="mt-1.5 text-[11.5px] text-muted">Подключаемся к серверу Talis.</p>
+        <p className="display mt-5 text-150 font-semibold text-ink">Загружаем профиль…</p>
+        <p className="mt-1.5 text-115 text-muted">Подключаемся к серверу Talis.</p>
       </div>
     </div>
   )
@@ -149,8 +149,8 @@ export default function AppLayout() {
           >
             <AlertIcon size={20} />
           </div>
-          <h1 className="display mt-4 text-[15px] font-semibold text-ink">Профиль не найден</h1>
-          <p className="mt-2 text-[12px] leading-relaxed text-muted">
+          <h1 className="display mt-4 text-150 font-semibold text-ink">Профиль не найден</h1>
+          <p className="mt-2 text-120 leading-relaxed text-muted">
             Для аккаунта {user?.email || 'пользователя'} профиль ещё не создан на сервере.
           </p>
           <div className="mt-6 space-y-2">
@@ -182,10 +182,10 @@ export default function AppLayout() {
           >
             <AlertIcon size={20} />
           </div>
-          <h1 className="display mt-4 text-[15px] font-semibold text-ink">
+          <h1 className="display mt-4 text-150 font-semibold text-ink">
             Не удалось загрузить профиль
           </h1>
-          <p className="mt-2 break-words text-[12px] leading-relaxed text-muted">
+          <p className="mt-2 break-words text-120 leading-relaxed text-muted">
             {error || 'Сервер не ответил на запрос.'}
           </p>
           <div className="mt-6 space-y-2">
@@ -219,19 +219,19 @@ export default function AppLayout() {
   return (
     <div className="flex h-full" style={{ backgroundColor: 'var(--c-canvas)' }}>
       <aside
-        className="hidden w-64 shrink-0 flex-col overflow-y-auto px-3 py-5 lg:flex"
+        className="hidden w-sidebar shrink-0 flex-col overflow-y-auto px-[var(--sidebar-px)] py-[var(--sidebar-py)] lg:flex"
         style={{ backgroundColor: 'var(--c-sidebar)' }}
       >
         <div className="flex items-start justify-between px-2">
           <div>
             <p
-              className="display text-[34px] font-extrabold leading-none tracking-tight"
+              className="display text-340 font-extrabold leading-none tracking-tight"
               style={{ color: 'var(--c-ink)' }}
             >
               talis
             </p>
             <p
-              className="mt-2 text-[9px] font-bold uppercase tracking-[0.2em]"
+              className="mt-2 text-90 font-bold uppercase tracking-[0.2em]"
               style={{ color: 'var(--c-accent)' }}
             >
               Расти в своём ритме
@@ -278,7 +278,7 @@ export default function AppLayout() {
             }}
           >
             <span
-              className="inline-flex h-6 items-center px-2.5 text-[9px] font-semibold uppercase tracking-[0.1em]"
+              className="inline-flex h-6 items-center px-2.5 text-90 font-semibold uppercase tracking-[0.1em]"
               style={{
                 borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
                 backgroundColor: 'var(--c-positive)',
@@ -287,9 +287,9 @@ export default function AppLayout() {
             >
               Твой темп — ок
             </span>
-            <p className="mt-3 text-[13px] font-bold leading-5 text-ink">Маленькие шаги.</p>
-            <p className="text-[13px] font-bold leading-5 text-ink">Большой прогресс.</p>
-            <p className="mt-2.5 text-[11px] leading-relaxed" style={{ color: 'var(--c-muted)' }}>
+            <p className="mt-3 text-130 font-bold leading-5 text-ink">Маленькие шаги.</p>
+            <p className="text-130 font-bold leading-5 text-ink">Большой прогресс.</p>
+            <p className="mt-2.5 text-110 leading-relaxed" style={{ color: 'var(--c-muted)' }}>
               Каждая задача даёт XP. {activeCount > 0 ? `Сейчас в работе: ${activeCount}.` : ''}
             </p>
           </div>
@@ -311,7 +311,7 @@ export default function AppLayout() {
                 aria-label="Открыть профиль и сменить аватар"
                 title="Профиль"
               >
-                <Avatar src={profile.avatarUrl} name={nickname} size={36} />
+                <Avatar src={profile.avatarUrl} name={nickname} size="sm" />
                 <span
                   className="absolute inset-0 flex items-center justify-center opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"
                   style={{
@@ -325,8 +325,8 @@ export default function AppLayout() {
                 </span>
               </button>
               <div className="min-w-0 flex-1 leading-tight">
-                <p className="truncate text-[12px] font-semibold text-ink">{nickname}</p>
-                <p className="mt-0.5 text-[10px] text-muted">
+                <p className="truncate text-120 font-semibold text-ink">{nickname}</p>
+                <p className="mt-0.5 text-100 text-muted">
                   {level} {plural(level, 'уровень', 'уровня', 'уровней')}
                 </p>
               </div>
@@ -336,15 +336,15 @@ export default function AppLayout() {
             <div className="mt-3">
               <ProgressBar value={percent} height="h-1.5" tone="positive" />
             </div>
-            <p className="mt-1.5 text-[10px] text-muted">
+            <p className="mt-1.5 text-100 text-muted">
               {formatXp(currentXp)} / {formatXp(nextLevelUp) || '—'} XP
             </p>
           </div>
 
           <div className="mt-4 px-2">
             <div className="surface-divider" />
-            <p className="mt-3 text-[10px] leading-relaxed text-muted">Твоё пространство роста</p>
-            <p className="mt-0.5 text-[11px] font-semibold" style={{ color: 'var(--c-accent)' }}>
+            <p className="mt-3 text-100 leading-relaxed text-muted">Твоё пространство роста</p>
+            <p className="mt-0.5 text-110 font-semibold" style={{ color: 'var(--c-accent)' }}>
               Не спринт. Приключение.
             </p>
           </div>
@@ -353,26 +353,26 @@ export default function AppLayout() {
 
       <div className="flex min-w-0 flex-1 flex-col">
         <header
-          className="flex h-16 shrink-0 items-center gap-3 px-4 sm:px-6 lg:px-8"
+          className="flex h-topbar shrink-0 items-center gap-3 px-4 sm:px-[var(--topbar-px)]"
           style={{ backgroundColor: 'var(--c-canvas)', borderBottom: '1px solid var(--c-line)' }}
         >
           <div className="flex min-w-0 items-center gap-2">
-            <span className="hidden text-[12px] text-muted md:inline">Моё пространство</span>
-            <span className="hidden text-[12px] text-muted md:inline" aria-hidden="true">
+            <span className="hidden text-120 text-muted md:inline">Моё пространство</span>
+            <span className="hidden text-120 text-muted md:inline" aria-hidden="true">
               /
             </span>
-            <h1 className="display truncate text-[13.5px] font-semibold leading-tight text-ink">
+            <h1 className="display truncate text-135 font-semibold leading-tight text-ink">
               {meta.title}
             </h1>
           </div>
 
-          <span className="chip ml-1 hidden h-6 items-center px-2.5 text-[9px] font-semibold uppercase tracking-[0.1em] sm:inline-flex">
+          <span className="chip ml-1 hidden h-6 items-center px-2.5 text-90 font-semibold uppercase tracking-[0.1em] sm:inline-flex">
             {today}
           </span>
 
           <div className="ml-auto flex items-center gap-2">
             <span
-              className="inline-flex h-7 items-center px-3 text-[10px] font-semibold uppercase tracking-[0.06em]"
+              className="inline-flex h-7 items-center px-3 text-100 font-semibold uppercase tracking-[0.06em]"
               style={{
                 borderRadius: 'calc(var(--radius-sm, 12px) * 0.85)',
                 backgroundColor: 'var(--c-cta)',
@@ -390,7 +390,7 @@ export default function AppLayout() {
               aria-label="Открыть профиль"
               title="Профиль"
             >
-              <Avatar src={profile.avatarUrl} name={nickname} size={28} />
+              <Avatar src={profile.avatarUrl} name={nickname} size="xs" />
             </button>
 
             <div className="lg:hidden">
@@ -416,7 +416,7 @@ export default function AppLayout() {
                 key={item.to}
                 to={item.to}
                 end={item.end}
-                className="nav-link shrink-0 !h-9 !px-3 text-[12px]"
+                className="nav-link shrink-0 !h-9 !px-3 text-120"
               >
                 <Icon size={14} />
                 <span>{item.label}</span>
@@ -425,8 +425,8 @@ export default function AppLayout() {
           })}
         </nav>
 
-        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-8 lg:py-8">
-          <div className="mx-auto w-full max-w-[1400px]">
+        <main className="min-h-0 flex-1 overflow-y-auto px-4 py-5 sm:px-6 lg:px-[var(--content-px)] lg:py-[var(--content-py)]">
+          <div className="mx-auto w-full max-w-[var(--shell-max-w)]">
             <Outlet />
           </div>
         </main>

@@ -119,7 +119,7 @@ export default function History() {
                 type="date"
                 value={from}
                 onChange={(event) => setFrom(event.target.value)}
-                className="input w-full text-[11.5px]"
+                className="input w-full text-115"
               />
             </div>
             <div className="w-[132px]">
@@ -131,7 +131,7 @@ export default function History() {
                 type="date"
                 value={to}
                 onChange={(event) => setTo(event.target.value)}
-                className="input w-full text-[11.5px]"
+                className="input w-full text-115"
               />
             </div>
           </div>
@@ -160,7 +160,7 @@ export default function History() {
           {filtersActive ? (
             <button
               type="button"
-              className="ml-auto inline-flex items-center gap-1.5 text-[10.5px] font-semibold transition hover:opacity-80"
+              className="ml-auto inline-flex items-center gap-1.5 text-105 font-semibold transition hover:opacity-80"
               style={{ color: 'var(--c-accent)' }}
               onClick={() => {
                 setRange('ALL')
@@ -201,17 +201,17 @@ export default function History() {
                 >
                   <div className="flex items-center gap-2.5">
                     <CalendarIcon size={13} style={{ color: 'var(--c-accent)' }} />
-                    <h2 className="text-[12px] font-semibold text-ink">
+                    <h2 className="text-120 font-semibold text-ink">
                       {group.date ? formatDayLabel(group.date) : 'Без даты'}
                     </h2>
                     {group.date && isToday(group.date) ? (
-                      <span className="chip chip-positive h-5 px-2 text-[8.5px] font-semibold uppercase tracking-[0.08em]">
+                      <span className="chip chip-positive h-5 px-2 text-85 font-semibold uppercase tracking-[0.08em]">
                         Сегодня
                       </span>
                     ) : null}
                   </div>
 
-                  <span className="inline-flex items-center gap-1.5 text-[10px] text-muted">
+                  <span className="inline-flex items-center gap-1.5 text-100 text-muted">
                     <span>
                       {group.items.length} {plural(group.items.length, 'сессия', 'сессии', 'сессий')}
                     </span>
@@ -241,21 +241,21 @@ export default function History() {
                           </div>
 
                           <div className="min-w-0 flex-1">
-                            <p className="text-[12px] font-medium text-ink">
+                            <p className="text-120 font-medium text-ink">
                               {start ? formatTime(start) : '—'}
                               {end ? ` — ${formatTime(end)}` : ''}
                             </p>
-                            <p className="mt-0.5 text-[10px] text-muted">
+                            <p className="mt-0.5 text-100 text-muted">
                               {minutes > 0 ? formatClock(minutes * 60 * 1000) : 'Менее минуты'} · сессия #
                               {session.id}
                             </p>
                           </div>
 
                           <div className="shrink-0 text-right">
-                            <p className="text-[12px] font-semibold" style={{ color: 'var(--c-positive)' }}>
+                            <p className="text-120 font-semibold" style={{ color: 'var(--c-positive)' }}>
                               {minutes} {plural(minutes, 'минута', 'минуты', 'минут')}
                             </p>
-                            <p className="mt-0.5 inline-flex items-center gap-1 text-[9.5px] text-muted">
+                            <p className="mt-0.5 inline-flex items-center gap-1 text-95 text-muted">
                               <ClockIcon size={9} />
                               зачтено
                             </p>

@@ -71,12 +71,12 @@ export default function Leaderboard() {
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="page-title">Топ игроков</h2>
             {users.length > 0 ? (
-              <span className="chip chip-accent h-5 px-2 text-[9.5px] font-semibold">
+              <span className="chip chip-accent h-5 px-2 text-95 font-semibold">
                 {users.length} {plural(users.length, 'участник', 'участника', 'участников')}
               </span>
             ) : null}
           </div>
-          <p className="mt-1 text-[11.5px] leading-relaxed text-muted">
+          <p className="mt-1 text-115 leading-relaxed text-muted">
             Участники отсортированы по уровню и опыту — сверху самые продвинутые.
           </p>
         </div>
@@ -123,7 +123,7 @@ export default function Leaderboard() {
         <div className="space-y-2">
           {error ? (
             <div
-              className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-[11.5px]"
+              className="flex flex-wrap items-center gap-2 px-4 py-2.5 text-115"
               style={{
                 borderRadius: 'var(--radius-sm)',
                 backgroundColor: 'color-mix(in srgb, var(--c-negative) 12%, transparent)',
@@ -165,7 +165,7 @@ export default function Leaderboard() {
                     }}
                   >
                     <span
-                      className="flex h-8 w-8 shrink-0 items-center justify-center text-[11.5px] font-bold"
+                      className="flex h-8 w-8 shrink-0 items-center justify-center text-115 font-bold"
                       style={{
                         borderRadius: 'calc(var(--radius-sm, 12px) * 0.75)',
                         ...rankStyle(rank),
@@ -185,15 +185,15 @@ export default function Leaderboard() {
                             : 'none',
                       }}
                     >
-                      <Avatar src={user.avatarUrl} name={user.nickname} size={40} />
+                      <Avatar src={user.avatarUrl} name={user.nickname} size="md" />
                     </span>
 
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <p className="truncate text-[12.5px] font-semibold text-ink">
+                        <p className="truncate text-125 font-semibold text-ink">
                           {user.nickname}
                         </p>
-                        <span className="chip h-5 px-2 text-[9px] font-semibold">
+                        <span className="chip h-5 px-2 text-90 font-semibold">
                           {user.level} {plural(user.level, 'уровень', 'уровня', 'уровней')}
                         </span>
                       </div>
@@ -215,10 +215,10 @@ export default function Leaderboard() {
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <p className="text-[12.5px] font-bold" style={{ color: 'var(--c-positive)' }}>
+                      <p className="text-125 font-bold" style={{ color: 'var(--c-positive)' }}>
                         {formatXp(user.currentXp)}
                       </p>
-                      <p className="mt-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-muted">
+                      <p className="mt-0.5 text-90 font-bold uppercase tracking-[0.1em] text-muted">
                         XP
                       </p>
                     </div>
@@ -240,7 +240,7 @@ export default function Leaderboard() {
                 {isLoading ? 'Загружаем…' : 'Загрузить еще'}
               </button>
             ) : (
-              <p className="text-[10.5px] text-muted">Это все участники рейтинга.</p>
+              <p className="text-105 text-muted">Это все участники рейтинга.</p>
             )}
           </div>
         </div>

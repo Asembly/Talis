@@ -14,6 +14,7 @@ import {
     TargetIcon,
     TrophyIcon,
 } from '../components/icons'
+import { LEVEL_RING } from '../config/ui'
 import { useProfileStore } from '../stores/profileStore'
 import { useSessionStore } from '../stores/sessionStore'
 import { useTaskStore } from '../stores/taskStore'
@@ -80,7 +81,7 @@ function StatCard({ label, value, hint, tone, icon }) {
     return (
         <div className="card flex flex-col gap-2.5 p-3.5" style={{ borderRadius: 'var(--radius)' }}>
             <div className="flex items-start justify-between gap-2">
-                <p className="text-[11px] leading-snug" style={{ color: 'var(--c-muted)' }}>
+                <p className="text-110 leading-snug" style={{ color: 'var(--c-muted)' }}>
                     {label}
                 </p>
                 {icon ? <span className="shrink-0" style={{ color: tone }}>{icon}</span> : null}
@@ -90,7 +91,7 @@ function StatCard({ label, value, hint, tone, icon }) {
                 {value}
             </p>
             {hint ? (
-                <p className="line-clamp-1 text-[10px]" style={{ color: 'var(--c-muted)' }}>
+                <p className="line-clamp-1 text-100" style={{ color: 'var(--c-muted)' }}>
                     {hint}
                 </p>
             ) : null}
@@ -204,7 +205,7 @@ export default function Dashboard() {
     }, [tasks, tags, taskView])
 
     return (
-        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start xl:gap-6">
+        <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_var(--rail-w)] xl:items-start xl:gap-[var(--content-gap)]">
             <div className="min-w-0 space-y-4">
                 <section
                     className="relative overflow-hidden p-6 sm:p-7"
@@ -217,7 +218,7 @@ export default function Dashboard() {
                     <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0">
                             <span
-                                className="inline-flex h-6 items-center px-2.5 text-[8.5px] font-semibold uppercase tracking-[0.08em]"
+                                className="inline-flex h-6 items-center px-2.5 text-85 font-semibold uppercase tracking-[0.08em]"
                                 style={{
                                     borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
                                     backgroundColor: 'var(--c-negative)',
@@ -227,17 +228,17 @@ export default function Dashboard() {
                                 Твой новый уровень начинается здесь
                             </span>
 
-                            <h2 className="display mt-4 text-[26px] font-bold leading-8 sm:text-[30px] sm:leading-10">
+                            <h2 className="display mt-4 text-260 font-bold leading-8 sm:text-300 sm:leading-10">
                                 Каждый день —
                                 <br />
                                 на уровень выше
                             </h2>
 
-                            <p className="mt-3 text-[11.5px] font-medium" style={{ opacity: 0.82 }}>
+                            <p className="mt-3 text-115 font-medium" style={{ opacity: 0.82 }}>
                                 {profile?.nickname ?? 'Профиль'} · {level} {plural(level, 'уровень', 'уровня', 'уровней')} ·{' '}
                                 {formatXp(profile?.currentXp)} / {formatXp(profile?.nextLevelUp)} XP
                             </p>
-                            <p className="mt-1 text-[10.5px]" style={{ opacity: 0.66 }}>
+                            <p className="mt-1 text-105" style={{ opacity: 0.66 }}>
                                 Три приоритета. Один шаг к лучшей версии себя.
                             </p>
                         </div>
@@ -246,8 +247,8 @@ export default function Dashboard() {
                             <LevelRing
                                 level={level}
                                 percent={levelPercent}
-                                size={148}
-                                stroke={10}
+                                size={LEVEL_RING.hero.size}
+                                stroke={LEVEL_RING.hero.stroke}
                                 track="color-mix(in srgb, var(--c-hero-ink) 18%, transparent)"
                                 fill="var(--c-hero-ink)"
                                 ink="var(--c-hero-ink)"
@@ -291,7 +292,7 @@ export default function Dashboard() {
                 <section className="card card-lg p-5">
                     <div className="flex flex-wrap items-center gap-3">
                         <h2 className="section-title">Мои задачи</h2>
-                        <span className="chip chip-accent h-5 px-2 text-[10px] font-semibold">
+                        <span className="chip chip-accent h-5 px-2 text-100 font-semibold">
                             {tasks.length}
                         </span>
 
@@ -374,24 +375,24 @@ export default function Dashboard() {
 
                                                 <div className="min-w-0 flex-1">
                                                     <p
-                                                        className={`line-clamp-1 text-[13.5px] font-medium ${task.status === 'DONE' ? 'text-muted line-through' : 'text-ink'
+                                                        className={`line-clamp-1 text-135 font-medium ${task.status === 'DONE' ? 'text-muted line-through' : 'text-ink'
                                                             }`}
                                                     >
                                                         {task.name}
                                                     </p>
 
                                                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                                                        <span className="chip h-5 px-2 text-[9.5px]">
+                                                        <span className="chip h-5 px-2 text-95">
                                                             {difficulty.label}
                                                         </span>
                                                         {(task.tags || []).slice(0, 2).map((tag) => (
-                                                            <span key={tag.id} className="chip h-5 px-2 text-[9.5px]">
+                                                            <span key={tag.id} className="chip h-5 px-2 text-95">
                                                                 {tag.name}
                                                             </span>
                                                         ))}
                                                         {deadline ? (
                                                             <span
-                                                                className="text-[9.5px]"
+                                                                className="text-95"
                                                                 style={{
                                                                     color:
                                                                         deadline.tone === 'negative'
@@ -408,7 +409,7 @@ export default function Dashboard() {
                                                 </div>
 
                                                 <span
-                                                    className="shrink-0 text-[11.5px] font-bold"
+                                                    className="shrink-0 text-115 font-bold"
                                                     style={{ color: 'var(--c-positive)' }}
                                                 >
                                                     +{formatXp(task.potentialXp)} XP
@@ -436,11 +437,11 @@ export default function Dashboard() {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
                             <h2 className="section-title">Твой ритм</h2>
-                            <p className="mt-1 text-[11.5px]" style={{ color: 'var(--c-muted)' }}>
+                            <p className="mt-1 text-115" style={{ color: 'var(--c-muted)' }}>
                                 Фокус за последние 7 дней
                             </p>
                         </div>
-                        <span className="chip h-6 px-2.5 text-[10px] font-semibold">Неделя</span>
+                        <span className="chip h-6 px-2.5 text-100 font-semibold">Неделя</span>
                     </div>
 
                     <div className="mt-5 flex items-stretch gap-4">
@@ -473,7 +474,7 @@ export default function Dashboard() {
                                             />
                                         </div>
                                         <span
-                                            className="text-[9.5px] font-semibold"
+                                            className="text-95 font-semibold"
                                             style={{ color: day.today ? 'var(--c-positive)' : 'var(--c-muted)' }}
                                         >
                                             {day.label}
@@ -487,13 +488,13 @@ export default function Dashboard() {
                             className="flex w-[150px] shrink-0 flex-col justify-center gap-1 pl-4"
                             style={{ borderLeft: '1px solid var(--c-line)' }}
                         >
-                            <p className="display text-[20px] font-bold leading-tight text-ink">
+                            <p className="display text-200 font-bold leading-tight text-ink">
                                 {formatDuration(weekTotal)}
                             </p>
-                            <p className="text-[10.5px]" style={{ color: 'var(--c-muted)' }}>
+                            <p className="text-105" style={{ color: 'var(--c-muted)' }}>
                                 за неделю
                             </p>
-                            <p className="mt-1 text-[10.5px] font-semibold" style={{ color: 'var(--c-positive)' }}>
+                            <p className="mt-1 text-105 font-semibold" style={{ color: 'var(--c-positive)' }}>
                                 {streak > 0
                                     ? `${streak} ${plural(streak, 'день', 'дня', 'дней')} в ритме`
                                     : 'Начни серию'}
@@ -509,7 +510,7 @@ export default function Dashboard() {
                 <section className="card card-lg p-5">
                     <div className="flex items-center justify-between gap-2">
                         <h2 className="section-title">Твой прогресс</h2>
-                        <span className="chip h-5 px-2 text-[9.5px] font-semibold">ур. {level}</span>
+                        <span className="chip h-5 px-2 text-95 font-semibold">ур. {level}</span>
                     </div>
 
                     <div className="mt-4 flex items-center gap-4">
@@ -521,21 +522,21 @@ export default function Dashboard() {
                                 color: 'var(--c-cta-ink)',
                             }}
                         >
-                            <span className="display text-[28px] font-bold leading-none">{level}</span>
-                            <span className="mt-1 text-[7px] font-bold uppercase tracking-[0.12em]">Уровень</span>
+                            <span className="display text-280 font-bold leading-none">{level}</span>
+                            <span className="mt-1 text-70 font-bold uppercase tracking-[0.12em]">Уровень</span>
                         </div>
 
                         <div className="min-w-0">
-                            <p className="truncate text-[14px] font-bold text-ink">
+                            <p className="truncate text-140 font-bold text-ink">
                                 {profile?.nickname ?? 'Профиль'}
                             </p>
-                            <p className="mt-1 text-[10.5px]" style={{ color: 'var(--c-muted)' }}>
+                            <p className="mt-1 text-105" style={{ color: 'var(--c-muted)' }}>
                                 До уровня {level + 1} — {formatXp(remainingXp)} XP
                             </p>
                         </div>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between text-[10.5px]">
+                    <div className="mt-5 flex items-center justify-between text-105">
                         <span style={{ color: 'var(--c-muted)' }}>
                             {formatNumber(profile?.currentXp)} / {formatNumber(profile?.nextLevelUp)} XP
                         </span>
@@ -554,12 +555,12 @@ export default function Dashboard() {
                         label="Опыт до следующего уровня"
                     />
 
-                    <p className="mt-5 text-[9px] font-bold uppercase tracking-[0.16em] text-muted">
+                    <p className="mt-5 text-90 font-bold uppercase tracking-[0.16em] text-muted">
                         Грани
                     </p>
 
                     {attributes.length === 0 ? (
-                        <p className="mt-3 text-[11px]" style={{ color: 'var(--c-muted)' }}>
+                        <p className="mt-3 text-110" style={{ color: 'var(--c-muted)' }}>
                             Грани появятся вместе с профилем.
                         </p>
                     ) : (
@@ -573,10 +574,10 @@ export default function Dashboard() {
                                 return (
                                     <li key={attribute.id ?? attribute.name ?? index}>
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="truncate text-[11.5px]" style={{ color: 'var(--c-muted)' }}>
+                                            <span className="truncate text-115" style={{ color: 'var(--c-muted)' }}>
                                                 {attributeLabel(attribute.name) || `Грань ${index + 1}`}
                                             </span>
-                                            <span className="shrink-0 text-[11px] font-bold" style={{ color: tone }}>
+                                            <span className="shrink-0 text-110 font-bold" style={{ color: tone }}>
                                                 {Number(attribute.level) || 0}
                                             </span>
                                         </div>
@@ -617,16 +618,16 @@ export default function Dashboard() {
                         </span>
 
                         <span className="min-w-0 flex-1">
-                            <span className="block truncate text-[12.5px] font-bold text-ink">
+                            <span className="block truncate text-125 font-bold text-ink">
                                 {closest ? closest.name : 'Все достижения открыты'}
                             </span>
-                            <span className="mt-0.5 block text-[10px]" style={{ color: 'var(--c-muted)' }}>
+                            <span className="mt-0.5 block text-100" style={{ color: 'var(--c-muted)' }}>
                                 {closest ? 'Следующая цель' : 'Коллекция собрана'}
                             </span>
                         </span>
 
                         <span
-                            className="inline-flex h-6 shrink-0 items-center px-2 text-[9px] font-semibold"
+                            className="inline-flex h-6 shrink-0 items-center px-2 text-90 font-semibold"
                             style={{
                                 borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
                                 backgroundColor: 'var(--c-positive)',
@@ -641,7 +642,7 @@ export default function Dashboard() {
                 <section className="card card-lg p-5">
                     <div className="flex items-center justify-between">
                         <h2 className="section-title">Баланс граней</h2>
-                        <span className="text-[10px]" style={{ color: 'var(--c-muted)' }}>
+                        <span className="text-100" style={{ color: 'var(--c-muted)' }}>
                             {attributes.length} {plural(attributes.length, 'грань', 'грани', 'граней')}
                         </span>
                     </div>

@@ -1,10 +1,11 @@
 import { clampPercent } from '../lib/format'
+import { LEVEL_RING } from '../config/ui'
 
 export default function LevelRing({
   level = 1,
   percent = 0,
-  size = 136,
-  stroke = 9,
+  size = LEVEL_RING.default.size,
+  stroke = LEVEL_RING.default.stroke,
   track = 'var(--c-line)',
   fill = 'var(--c-accent)',
   ink = 'var(--c-ink)',
@@ -43,19 +44,19 @@ export default function LevelRing({
 
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span
-          className="text-[8.5px] font-semibold uppercase tracking-[0.18em]"
+          className="text-85 font-semibold uppercase tracking-[0.18em]"
           style={{ color: muted }}
         >
           Уровень
         </span>
         <span
-          className="display text-[32px] font-bold leading-none"
+          className="display text-320 font-bold leading-none"
           style={{ color: ink }}
         >
           {level}
         </span>
         {showPercent ? (
-          <span className="mt-1 text-[10px] font-medium" style={{ color: muted }}>
+          <span className="mt-1 text-100 font-medium" style={{ color: muted }}>
             {Math.round(progress)}%
           </span>
         ) : null}

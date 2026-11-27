@@ -33,7 +33,7 @@ export default function ConfirmDialog({
         </>
       }
     >
-      <p className="text-[13px] leading-relaxed text-muted">{message}</p>
+      <p className="text-130 leading-relaxed text-muted">{message}</p>
     </Modal>
   )
 }

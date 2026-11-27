@@ -27,7 +27,7 @@ export default function Brand({ size = 'md', withText = true }) {
       </div>
 
       {withText ? (
-        <p className="display text-[20px] font-bold lowercase tracking-tight text-ink">talis</p>
+        <p className="display text-200 font-bold lowercase tracking-tight text-ink">talis</p>
       ) : null}
     </div>
   )

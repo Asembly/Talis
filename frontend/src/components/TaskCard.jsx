@@ -105,7 +105,7 @@ export default function TaskCard({
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
             <h3
-              className={`line-clamp-2 text-[13.5px] font-medium leading-snug ${
+              className={`line-clamp-2 text-135 font-medium leading-snug ${
                 closed ? 'text-muted' : 'text-ink'
               }`}
             >
@@ -114,7 +114,7 @@ export default function TaskCard({
 
             {!closed ? (
               <span
-                className="shrink-0 text-[11.5px] font-bold"
+                className="shrink-0 text-115 font-bold"
                 style={{ color: 'var(--c-positive)' }}
                 title="Потенциальный опыт"
               >
@@ -124,7 +124,7 @@ export default function TaskCard({
           </div>
 
           {task.description ? (
-            <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed" style={{ color: 'var(--c-muted)' }}>
+            <p className="mt-1 line-clamp-2 text-110 leading-relaxed" style={{ color: 'var(--c-muted)' }}>
               {task.description}
             </p>
           ) : null}
@@ -189,7 +189,7 @@ export default function TaskCard({
             <TaskTimer
               startedAt={activeTimer?.startedAt}
               active={running}
-              className="text-[12px] font-semibold"
+              className="text-120 font-semibold"
             />
           </span>
 
@@ -218,7 +218,7 @@ export default function TaskCard({
           ) : null}
 
           {closed ? (
-            <span className="truncate text-[10px]" style={{ color: 'var(--c-muted)' }}>
+            <span className="truncate text-100" style={{ color: 'var(--c-muted)' }}>
               {finishedLabel || 'Закрыта'}
             </span>
           ) : null}
@@ -227,7 +227,7 @@ export default function TaskCard({
         <div className="flex items-center gap-1.5">
           {!closed ? (
             <select
-              className="input h-8 w-[104px] cursor-pointer py-0 pr-5 text-[10.5px] font-semibold"
+              className="input h-8 w-[104px] cursor-pointer py-0 pr-5 text-105 font-semibold"
               value={DIFFICULTY_META[task.difficulty] ? task.difficulty : ''}
               onChange={(event) => onDifficultyChange?.(task, event.target.value)}
               disabled={pending}

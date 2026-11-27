@@ -110,9 +110,9 @@ export default function PomodoroTimer() {
       }}
     >
       <div className="flex items-start justify-between gap-2">
-        <h2 className="display text-[15px] font-medium leading-tight">Время для фокуса</h2>
+        <h2 className="display text-150 font-medium leading-tight">Время для фокуса</h2>
         <span
-          className="inline-flex h-6 shrink-0 items-center px-2.5 text-[8.5px] font-semibold uppercase tracking-[0.08em]"
+          className="inline-flex h-6 shrink-0 items-center px-2.5 text-85 font-semibold uppercase tracking-[0.08em]"
           style={{
             borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
             backgroundColor: 'color-mix(in srgb, var(--c-accent) 55%, var(--c-accent-ink))',
@@ -125,7 +125,7 @@ export default function PomodoroTimer() {
 
       {sessionActive ? (
         <span
-          className="mt-2 inline-flex h-6 items-center gap-1.5 px-2.5 text-[9px] font-semibold"
+          className="mt-2 inline-flex h-6 items-center gap-1.5 px-2.5 text-90 font-semibold"
           style={{
             borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)',
             backgroundColor: 'var(--c-positive)',
@@ -153,7 +153,7 @@ export default function PomodoroTimer() {
             <button
               key={minutes}
               type="button"
-              className="flex-1 text-[11px] font-semibold transition disabled:opacity-45"
+              className="flex-1 text-110 font-semibold transition disabled:opacity-45"
               style={{
                 height: 30,
                 borderRadius: 'calc(var(--radius-sm, 12px) * 0.7)',
@@ -196,10 +196,10 @@ export default function PomodoroTimer() {
           </svg>
 
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="display text-[42px] font-bold leading-none tracking-tight">
+            <span className="display text-420 font-bold leading-none tracking-tight">
               {formatClock(left)}
             </span>
-            <span className="mt-2 text-[10px] font-medium" style={{ opacity: 0.78 }}>
+            <span className="mt-2 text-100 font-medium" style={{ opacity: 0.78 }}>
               осталось из {phaseMinutes(phase, focusMinutes)} минут
             </span>
           </div>
@@ -222,16 +222,16 @@ export default function PomodoroTimer() {
         </div>
       </div>
 
-      <p className="mt-3 truncate text-center text-[13px] font-bold">
+      <p className="mt-3 truncate text-center text-130 font-bold">
         {selectedTask ? selectedTask.name : 'Задача не выбрана'}
       </p>
-      <p className="mt-1 text-center text-[9.5px] leading-snug" style={{ opacity: 0.76 }}>
+      <p className="mt-1 text-center text-95 leading-snug" style={{ opacity: 0.76 }}>
         {hint}
         {sessionActive ? ' · сессия сохранена' : ''}
       </p>
 
       <select
-        className="input mt-3 w-full cursor-pointer text-[11px] font-medium"
+        className="input mt-3 w-full cursor-pointer text-110 font-medium"
         style={{
           backgroundColor: 'color-mix(in srgb, var(--c-accent-ink) 10%, transparent)',
           borderColor: 'color-mix(in srgb, var(--c-accent-ink) 22%, transparent)',
@@ -327,7 +327,7 @@ export default function PomodoroTimer() {
         )}
       </div>
 
-      <p className="mt-3 flex items-center justify-center gap-1.5 text-[9px]" style={{ opacity: 0.7 }}>
+      <p className="mt-3 flex items-center justify-center gap-1.5 text-90" style={{ opacity: 0.7 }}>
         <TimerIcon size={10} />
         {pomodoros} {plural(pomodoros, 'помидор', 'помидора', 'помидоров')} · длинный перерыв после{' '}
         {LONG_EVERY}

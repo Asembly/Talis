@@ -1,13 +1,80 @@
 /**
- * Theme registry.
+ * Theme registry — the single source of truth for every visual parameter.
  *
- * A theme has two token groups:
- *  - colors: surface/ink/accents (--c-*)
- *  - design: shape, depth, density and typography (--radius*, --shadow, ...)
+ * A theme is a set of token GROUPS, each one a flat `{ '--token': 'value' }`
+ * map. `applyTheme` writes all groups to <html> as CSS custom properties, so
+ * switching a theme only overwrites values and never needs a rebuild.
  *
- * Both groups are written to <html> as CSS custom properties. Every theme
- * defines the same keys, so switching only overwrites values.
+ * Groups
+ *  - colors     — palette (--c-*): surfaces, ink, accents, statuses.
+ *  - typography — type scale, tracking, leading and weights (--text-*, ...).
+ *                 Text-size tokens encode pixels ×10 (`--text-105` = 10.5px)
+ *                 so the scale stays exact and greppable from a component.
+ *  - design     — shape and identity: radii, shadow, spacing unit, border
+ *                 width and the two font stacks.
+ *  - layout     — shell geometry: sidebar, topbar, content padding/gap, rail.
+ *  - controls   — heights and paddings of interactive elements.
+ *  - motion     — transition durations and easing.
+ *  - effects    — focus ring, decorative glow, divider opacity.
+ *
+ * Adding a token: put it into the right group of EVERY theme (the app assumes
+ * all themes define the same keys) and consume it via `var(--token, fallback)`.
  */
+
+/** Groups that are written to the document root, in this order. */
+export const TOKEN_GROUPS = ['colors', 'typography', 'design', 'layout', 'controls', 'motion', 'effects']
+
+/** Type scale shared by all themes unless a theme overrides a step. */
+const typeScale = {
+    '--text-70': '7px',
+    '--text-85': '8.5px',
+    '--text-90': '9px',
+    '--text-95': '9.5px',
+    '--text-100': '10px',
+    '--text-105': '10.5px',
+    '--text-110': '11px',
+    '--text-115': '11.5px',
+    '--text-120': '12px',
+    '--text-125': '12.5px',
+    '--text-130': '13px',
+    '--text-135': '13.5px',
+    '--text-140': '14px',
+    '--text-150': '15px',
+    '--text-160': '16px',
+    '--text-200': '20px',
+    '--text-220': '22px',
+    '--text-240': '24px',
+    '--text-260': '26px',
+    '--text-280': '28px',
+    '--text-300': '30px',
+    '--text-320': '32px',
+    '--text-340': '34px',
+    '--text-420': '42px',
+}
+
+const tracking = {
+    '--tracking-tight': '-0.02em',
+    '--tracking-normal': '0em',
+    '--tracking-wide': '0.08em',
+    '--tracking-wider': '0.12em',
+    '--tracking-widest': '0.18em',
+}
+
+const leading = {
+    '--leading-none': '1',
+    '--leading-tight': '1.15',
+    '--leading-snug': '1.3',
+    '--leading-normal': '1.5',
+}
+
+const weights = {
+    '--weight-body': '400',
+    '--weight-medium': '500',
+    '--weight-strong': '600',
+    '--weight-bold': '700',
+    '--weight-black': '800',
+}
+
 export const themes = {
     pickme: {
         id: 'pickme',
@@ -52,6 +119,12 @@ export const themes = {
             '--c-shadow': 'rgba(93, 42, 66, 0.08)',
             '--c-shadow-lg': 'rgba(93, 42, 66, 0.12)',
         },
+        typography: {
+            ...typeScale,
+            ...tracking,
+            ...leading,
+            ...weights,
+        },
         design: {
             '--radius': '20px',            // Очень круглые, милые углы
             '--radius-sm': '12px',
@@ -61,6 +134,47 @@ export const themes = {
             '--border-width': '1px',
             '--font-family': "'Comfortaa', 'Nunito', system-ui, sans-serif", // Округлый шрифт
             '--font-display': "'Comfortaa', 'Nunito', system-ui, sans-serif",
+            '--font-mono': "'Cascadia Mono', 'Consolas', ui-monospace, monospace",
+        },
+        layout: {
+            '--sidebar-w': '16rem',
+            '--sidebar-px': '0.75rem',
+            '--sidebar-py': '1.25rem',
+            '--topbar-h': '4rem',
+            '--topbar-px': '2rem',
+            '--content-px': '2rem',
+            '--content-py': '2rem',
+            '--content-gap': '1.5rem',
+            '--rail-w': '20rem',
+            '--toast-w': '20rem',
+            '--shell-max-w': '1400px',
+        },
+        controls: {
+            '--control-h': '2.35rem',
+            '--control-h-sm': '2rem',
+            '--control-h-xs': '2.1rem',
+            '--control-px': '0.95rem',
+            '--icon-btn': '2.25rem',
+            '--nav-h': '2.85rem',
+            '--input-h': '2.5rem',
+            '--badge-h': '1.4rem',
+            '--chip-py': '0.22rem',
+            '--chip-px': '0.6rem',
+        },
+        motion: {
+            '--dur-fast': '140ms',
+            '--dur-base': '160ms',
+            '--dur-slow': '220ms',
+            '--ease-standard': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+        effects: {
+            '--focus-ring': '2px',
+            '--orb-blur': '70px',
+            '--orb-opacity': '0.55',
+            '--divider-opacity': '0.8',
+            '--dot-size': '0.4rem',
+            '--edge': 'transparent',
+            '--btn-shadow': 'none',
         },
     },
     ember: {
@@ -93,6 +207,12 @@ export const themes = {
             '--c-shadow': 'rgba(0, 0, 0, 0.35)',
             '--c-shadow-lg': 'rgba(0, 0, 0, 0.55)',
         },
+        typography: {
+            ...typeScale,
+            ...tracking,
+            ...leading,
+            ...weights,
+        },
         design: {
             '--radius': '16px',
             '--radius-sm': '12px',
@@ -102,6 +222,162 @@ export const themes = {
             '--border-width': '1px',
             '--font-family': "'Onest', 'Segoe UI', system-ui, sans-serif",
             '--font-display': "'Unbounded', 'Onest', system-ui, sans-serif",
+            '--font-mono': "'Cascadia Mono', 'Consolas', ui-monospace, monospace",
+        },
+        layout: {
+            '--sidebar-w': '16rem',
+            '--sidebar-px': '0.75rem',
+            '--sidebar-py': '1.25rem',
+            '--topbar-h': '4rem',
+            '--topbar-px': '2rem',
+            '--content-px': '2rem',
+            '--content-py': '2rem',
+            '--content-gap': '1.5rem',
+            '--rail-w': '20rem',
+            '--toast-w': '20rem',
+            '--shell-max-w': '1400px',
+        },
+        controls: {
+            '--control-h': '2.25rem',
+            '--control-h-sm': '1.9rem',
+            '--control-h-xs': '2rem',
+            '--control-px': '0.9rem',
+            '--icon-btn': '2.15rem',
+            '--nav-h': '2.75rem',
+            '--input-h': '2.4rem',
+            '--badge-h': '1.35rem',
+            '--chip-py': '0.2rem',
+            '--chip-px': '0.55rem',
+        },
+        motion: {
+            '--dur-fast': '140ms',
+            '--dur-base': '160ms',
+            '--dur-slow': '220ms',
+            '--ease-standard': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        },
+        effects: {
+            '--focus-ring': '2px',
+            '--orb-blur': '70px',
+            '--orb-opacity': '0.55',
+            '--divider-opacity': '0.8',
+            '--dot-size': '0.4rem',
+            '--edge': 'transparent',
+            '--btn-shadow': 'none',
+        },
+    },
+    toon: {
+        id: 'toon',
+        label: 'Toon',
+        hint: 'Мультяшный: контур, толстые тени, солнце',
+        scheme: 'light',
+        colors: {
+            // --- Тёплый фон, белые карточки с контуром ---
+            '--c-canvas': '#FFF4E0',        // Сливочный
+            '--c-sidebar': '#FFE3B8',       // Персиковый сайдбар
+            '--c-surface': '#FFFFFF',       // Белые карточки
+            '--c-raised': '#FFEFC9',        // Сливочное масло (чипы, secondary)
+            '--c-sunken': '#FFE9C4',        // Утопленные поля
+            '--c-line': '#F0C68B',          // Тёплая линия-разделитель
+
+            // --- Текст / контур ---
+            '--c-ink': '#22314A',           // Тёмно-синий, он же цвет обводки
+            '--c-muted': '#7A6549',         // Коричнево-серый
+
+            // --- Акценты ---
+            '--c-accent': '#F55A28',        // Апельсиновый
+            '--c-accent-strong': '#FF7A4D',
+            '--c-accent-soft': 'rgba(245, 90, 40, 0.16)',
+            '--c-accent-ink': '#22314A',
+
+            // --- CTA ---
+            '--c-cta': '#FFD23F',           // Солнечно-жёлтый
+            '--c-cta-ink': '#22314A',
+
+            // --- Hero ---
+            '--c-hero': '#A0E7E5',          // Мятно-бирюзовый
+            '--c-hero-ink': '#22314A',
+
+            // --- Статусы ---
+            '--c-positive': '#178049',      // Травяной зелёный
+            '--c-negative': '#C9361F',      // Помидорный
+            '--c-warning': '#A86400',       // Янтарный
+
+            // --- Тени ---
+            '--c-glow': 'rgba(255, 210, 63, 0.35)',
+            '--c-glow-2': 'rgba(160, 231, 229, 0.35)',
+            '--c-shadow': 'rgba(34, 49, 74, 0.28)',
+            '--c-shadow-lg': 'rgba(34, 49, 74, 0.4)',
+        },
+        typography: {
+            ...typeScale,
+            // Метки крупнее и шире — как в комиксе.
+            '--text-70': '8px',
+            '--text-85': '9px',
+            '--text-90': '10px',
+            '--text-95': '10.5px',
+            ...tracking,
+            '--tracking-wide': '0.1em',
+            '--tracking-wider': '0.14em',
+            '--tracking-widest': '0.2em',
+            ...leading,
+            '--leading-tight': '1.2',
+            ...weights,
+            '--weight-body': '500',
+            '--weight-medium': '600',
+            '--weight-strong': '700',
+            '--weight-bold': '800',
+            '--weight-black': '900',
+        },
+        design: {
+            '--radius': '22px',             // Крупные, «надутые» углы
+            '--radius-sm': '14px',
+            '--radius-lg': '30px',
+            '--shadow': '4px 4px 0 #22314A', // Жёсткая смещённая тень
+            '--spacing': '0.95rem',
+            '--border-width': '2px',        // Толстый контур
+            '--font-family': "'Nunito', system-ui, sans-serif",
+            '--font-display': "'Baloo 2', 'Nunito', system-ui, sans-serif",
+            '--font-mono': "'Cascadia Mono', 'Consolas', ui-monospace, monospace",
+        },
+        layout: {
+            '--sidebar-w': '16.5rem',
+            '--sidebar-px': '0.8rem',
+            '--sidebar-py': '1.3rem',
+            '--topbar-h': '4.25rem',
+            '--topbar-px': '2rem',
+            '--content-px': '2rem',
+            '--content-py': '2rem',
+            '--content-gap': '1.6rem',
+            '--rail-w': '20rem',
+            '--toast-w': '20rem',
+            '--shell-max-w': '1400px',
+        },
+        controls: {
+            '--control-h': '2.55rem',
+            '--control-h-sm': '2.15rem',
+            '--control-h-xs': '2.25rem',
+            '--control-px': '1.05rem',
+            '--icon-btn': '2.4rem',
+            '--nav-h': '3rem',
+            '--input-h': '2.7rem',
+            '--badge-h': '1.5rem',
+            '--chip-py': '0.28rem',
+            '--chip-px': '0.7rem',
+        },
+        motion: {
+            '--dur-fast': '150ms',
+            '--dur-base': '200ms',
+            '--dur-slow': '280ms',
+            '--ease-standard': 'cubic-bezier(0.34, 1.56, 0.64, 1)', // Пружинистый
+        },
+        effects: {
+            '--focus-ring': '3px',
+            '--orb-blur': '60px',
+            '--orb-opacity': '0.5',
+            '--divider-opacity': '1',
+            '--dot-size': '0.45rem',
+            '--edge': '#22314A',            // Контур карточек/кнопок/чипов
+            '--btn-shadow': '3px 3px 0 #22314A',
         },
     },
 }
@@ -119,13 +395,13 @@ export function getTheme(themeId) {
 }
 
 function writeTokens(target, tokens) {
-    for (const [name, value] of Object.entries(tokens)) {
+    for (const [name, value] of Object.entries(tokens || {})) {
         target.style.setProperty(name, value)
     }
 }
 
 /**
- * Writes both token groups to the document root. Returns the resolved theme
+ * Writes every token group to the document root. Returns the resolved theme
  * so callers can inspect what was applied.
  */
 export function applyTheme(themeId, root) {
@@ -134,13 +410,18 @@ export function applyTheme(themeId, root) {
 
     if (!target) return theme
 
-    writeTokens(target, theme.colors)
-    writeTokens(target, theme.design)
+    for (const group of TOKEN_GROUPS) writeTokens(target, theme[group])
 
     target.style.colorScheme = theme.scheme || 'dark'
     if (target.dataset) target.dataset.theme = theme.id
 
     return theme
+}
+
+/** Flat list of every token name a theme is expected to define (for audit). */
+export function themeTokenNames(themeId = DEFAULT_THEME_ID) {
+    const theme = getTheme(themeId)
+    return TOKEN_GROUPS.flatMap((group) => Object.keys(theme[group] || {}))
 }
 
 export default themes

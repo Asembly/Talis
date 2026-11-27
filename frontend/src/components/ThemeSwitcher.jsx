@@ -57,7 +57,7 @@ export default function ThemeSwitcher({ compact = false }) {
                     type="button"
                     onClick={() => setTheme(active.id)}
                     aria-pressed="true"
-                    className="flex h-9 w-full items-center justify-between px-3 text-[11.5px] font-bold transition"
+                    className="flex h-9 w-full items-center justify-between px-3 text-115 font-bold transition"
                     style={{
                         borderRadius: 'calc(var(--radius-sm, 12px) * 0.9)',
                         backgroundColor: 'var(--c-hero)',
@@ -83,7 +83,7 @@ export default function ThemeSwitcher({ compact = false }) {
                                 type="button"
                                 onClick={() => setTheme(theme.id)}
                                 aria-pressed="false"
-                                className="flex h-8 flex-1 items-center justify-center gap-1.5 px-1 text-[10.5px] font-medium transition hover:text-ink"
+                                className="flex h-8 flex-1 items-center justify-center gap-1.5 px-1 text-105 font-medium transition hover:text-ink"
                                 style={{ borderRadius: 'calc(var(--radius-sm, 12px) * 0.8)', color: 'var(--c-muted)' }}
                                 title={theme.hint}
                             >

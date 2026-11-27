@@ -56,8 +56,8 @@ export default function Modal({
           style={{ borderBottom: '1px solid var(--c-line)' }}
         >
           <div className="min-w-0">
-            <h2 className="section-title text-[15px] text-ink">{title}</h2>
-            {subtitle ? <p className="mt-1 text-[11px] text-muted">{subtitle}</p> : null}
+            <h2 className="section-title text-150 text-ink">{title}</h2>
+            {subtitle ? <p className="mt-1 text-110 text-muted">{subtitle}</p> : null}
           </div>
           <button
             type="button"

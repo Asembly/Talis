@@ -259,7 +259,7 @@ export default function Tasks() {
                     <select
                         value={difficultyFilter}
                         onChange={(event) => setDifficultyFilter(event.target.value)}
-                        className="input h-9 w-[150px] text-[11px]"
+                        className="input h-9 w-[150px] text-110"
                         aria-label="Сложность"
                     >
                         {DIFFICULTY_FILTERS.map((filter) => (
@@ -272,7 +272,7 @@ export default function Tasks() {
                     <select
                         value={domainFilter}
                         onChange={(event) => setDomainFilter(event.target.value)}
-                        className="input h-9 w-[140px] text-[11px]"
+                        className="input h-9 w-[140px] text-110"
                         aria-label="Грань"
                     >
                         <option value="ALL">Все грани</option>
@@ -286,7 +286,7 @@ export default function Tasks() {
                         })}
                     </select>
 
-                    <span className="ml-auto text-[10.5px]" style={{ color: 'var(--c-muted)' }}>
+                    <span className="ml-auto text-105" style={{ color: 'var(--c-muted)' }}>
                         {activeCount}{' '}
                         {plural(activeCount, 'активная задача', 'активные задачи', 'активных задач')} · всего{' '}
                         {tasks.length}
@@ -296,7 +296,7 @@ export default function Tasks() {
 
                 {tags.length > 0 ? (
                     <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
-                        <span className="mr-1 inline-flex items-center gap-1.5 text-[9px] font-bold uppercase tracking-[0.14em] text-muted">
+                        <span className="mr-1 inline-flex items-center gap-1.5 text-90 font-bold uppercase tracking-[0.14em] text-muted">
                             <TagIcon size={10} />
                             Теги
                         </span>
@@ -305,7 +305,7 @@ export default function Tasks() {
                             type="button"
                             onClick={() => setTagFilter('ALL')}
                             aria-pressed={tagFilter === 'ALL'}
-                            className="tab !h-7 !px-2.5 text-[10.5px]"
+                            className="tab !h-7 !px-2.5 text-105"
                         >
                             Все
                         </button>
@@ -320,7 +320,7 @@ export default function Tasks() {
                                     type="button"
                                     onClick={() => setTagFilter(active ? 'ALL' : String(tag.id))}
                                     aria-pressed={active}
-                                    className="tab !h-7 !px-2.5 text-[10.5px]"
+                                    className="tab !h-7 !px-2.5 text-105"
                                 >
                                     <span
                                         className="h-1.5 w-1.5 rounded-full"

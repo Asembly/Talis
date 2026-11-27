@@ -44,10 +44,10 @@ export default function AchievementCard({ achievement }) {
         </div>
 
         <div className="min-w-0 flex-1">
-          <h3 className="line-clamp-1 text-[12.5px] font-semibold text-ink">
+          <h3 className="line-clamp-1 text-125 font-semibold text-ink">
             {achievement.name}
           </h3>
-          <p className="mt-0.5 line-clamp-2 text-[10.5px] leading-relaxed text-muted">
+          <p className="mt-0.5 line-clamp-2 text-105 leading-relaxed text-muted">
             {achievement.description}
           </p>
         </div>
@@ -68,7 +68,7 @@ export default function AchievementCard({ achievement }) {
       </div>
 
       <div className="mt-auto">
-        <div className="flex items-center justify-between gap-2 text-[10.5px]">
+        <div className="flex items-center justify-between gap-2 text-105">
           <span className="font-medium text-muted">
             {achievement.current} / {achievement.goal} {achievement.unit}
           </span>
@@ -99,7 +99,7 @@ export default function AchievementCard({ achievement }) {
 
 export function AchievementProgressSummary({ unlocked, total }) {
   return (
-    <span className="chip chip-positive h-5 px-2 text-[9.5px] font-semibold">
+    <span className="chip chip-positive h-5 px-2 text-95 font-semibold">
       {unlocked} из {total} {plural(total, 'достижение', 'достижения', 'достижений')}
     </span>
   )

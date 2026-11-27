@@ -21,8 +21,8 @@ export default function EmptyState({ icon: Icon, title, hint, action, className 
       ) : null}
 
       <div className="max-w-xs space-y-1">
-        <p className="text-[12.5px] font-semibold text-ink">{title}</p>
-        {hint ? <p className="text-[11px] leading-relaxed text-muted">{hint}</p> : null}
+        <p className="text-125 font-semibold text-ink">{title}</p>
+        {hint ? <p className="text-110 leading-relaxed text-muted">{hint}</p> : null}
       </div>
 
       {action}

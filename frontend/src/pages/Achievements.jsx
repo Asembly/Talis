@@ -67,7 +67,7 @@ export default function Achievements() {
               <AchievementProgressSummary unlocked={unlockedCount} total={total} />
             </div>
 
-            <p className="mt-1 max-w-xl text-[11.5px] leading-relaxed text-muted">
+            <p className="mt-1 max-w-xl text-115 leading-relaxed text-muted">
               Прогресс считается по вашим задачам, сессиям и уровню профиля.
             </p>
 
@@ -83,7 +83,7 @@ export default function Achievements() {
           <div className="flex flex-col items-end gap-1">
             <span className="eyebrow">Уровень</span>
             <span className="stat-value">{profile?.level ?? 0}</span>
-            <span className="text-[10px] text-muted">
+            <span className="text-100 text-muted">
               {formatXp(profile?.currentXp)} / {profile?.nextLevelUp ? formatXp(profile.nextLevelUp) : '—'} XP
             </span>
             <div className="w-[132px]">
@@ -122,10 +122,10 @@ export default function Achievements() {
                   <Icon size={15} />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.12em] text-muted">
+                  <p className="text-90 font-bold uppercase tracking-[0.12em] text-muted">
                     {card.label}
                   </p>
-                  <p className="truncate text-[13px] font-semibold text-ink">{card.value}</p>
+                  <p className="truncate text-130 font-semibold text-ink">{card.value}</p>
                 </div>
               </div>
             )
@@ -138,17 +138,17 @@ export default function Achievements() {
           className="flex flex-wrap items-center gap-3 px-4 py-3.5"
           style={{ borderRadius: 'var(--radius)', backgroundColor: 'var(--c-accent-soft)' }}
         >
-          <span className="text-[9px] font-bold uppercase tracking-[0.14em] text-muted">
+          <span className="text-90 font-bold uppercase tracking-[0.14em] text-muted">
             Ближайшая цель
           </span>
-          <span className="text-[12px] font-semibold text-ink">{closest.name}</span>
-          <span className="text-[10.5px] text-muted">
+          <span className="text-120 font-semibold text-ink">{closest.name}</span>
+          <span className="text-105 text-muted">
             {closest.current} / {closest.goal} {closest.unit}
           </span>
           <div className="min-w-[110px] flex-1">
             <ProgressBar value={closest.percent} height="h-1.5" />
           </div>
-          <span className="text-[11px] font-bold text-accent">{closest.percent}%</span>
+          <span className="text-110 font-bold text-accent">{closest.percent}%</span>
         </section>
       ) : null}
 
@@ -182,7 +182,7 @@ export default function Achievements() {
 
       {error ? (
         <div
-          className="flex items-start gap-2 px-3 py-2 text-[11.5px] font-semibold"
+          className="flex items-start gap-2 px-3 py-2 text-115 font-semibold"
           style={{
             borderRadius: 'var(--radius-sm)',
             backgroundColor: 'color-mix(in srgb, var(--c-negative) 12%, transparent)',
@@ -210,10 +210,10 @@ export default function Achievements() {
           className="px-5 py-10 text-center"
           style={{ borderRadius: 'var(--radius)', backgroundColor: 'var(--c-surface)' }}
         >
-          <p className="text-[13px] font-semibold text-ink">
+          <p className="text-130 font-semibold text-ink">
             {filter === 'UNLOCKED' ? 'Пока ничего не получено' : 'Всё уже открыто'}
           </p>
-          <p className="mt-1 text-[11.5px] text-muted">
+          <p className="mt-1 text-115 text-muted">
             {filter === 'UNLOCKED'
               ? 'Закройте первую задачу, чтобы получить достижение.'
               : `Открыто ${unlockedCount} ${plural(unlockedCount, 'достижение', 'достижения', 'достижений')}.`}
