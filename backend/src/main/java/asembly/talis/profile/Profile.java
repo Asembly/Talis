@@ -1,5 +1,6 @@
 package asembly.talis.profile;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -52,6 +53,17 @@ public class Profile extends LevelEntity {
     @Builder.Default
     @OneToMany(mappedBy = "profile", cascade = CascadeType.ALL)
     private List<ProfileAchievements> profileAchievements = new ArrayList<>();
+
+    @Builder.Default
+    private Long currentStreak = 0L;
+
+    @Builder.Default
+    private Long longestStreak = 0L;
+
+    private LocalDate lastActivityDay;
+
+    @Builder.Default
+    private String timezone = "Europe/Moscow";
 
     public void addAttribute(Attribute attribute) {
         this.profileAttributes.add(ProfileAttributes.builder()

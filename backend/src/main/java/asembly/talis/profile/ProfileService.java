@@ -1,6 +1,9 @@
 package asembly.talis.profile;
 
+import java.time.DateTimeException;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,6 +31,22 @@ public class ProfileService {
     private final ProfileMapper profileMapper;
     private final AttributeRegistry attributeRegistry;
     private final AchievementRegistry achievementRegistry;
+
+    @Transactional
+    public ProfileResponseDto updateTimezone(Long profileId, String timezone) {
+        var profile = getEntityById(profileId);
+        try {
+            var zone = ZoneId.of(timezone);
+            if (zone instanceof ZoneOffset) {
+                throw new IllegalArgumentException("Нужен идентификатор зоны, а не смещение");
+            }
+            profile.setTimezone(zone.getId());
+        } catch (DateTimeException exception) {
+            throw new IllegalArgumentException("Неизвестная зона: " + timezone);
+        }
+
+        return profileMapper.toProfileResponseDto(profile);
+    }
 
     @Transactional
     public ProfileResponseDto create(Long userId) {

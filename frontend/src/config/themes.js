@@ -112,6 +112,7 @@ export const themes = {
             '--c-positive': '#FFB7C5',      // Розово-зеленый (условно)
             '--c-negative': '#E63946',      // Красный (чтобы ошибки было видно)
             '--c-warning': '#FFDAB9',       // Персиковый
+            '--c-streak': '#E85D2A',        // Огонь серии (читается на белом)
 
             // --- Тени ---
             '--c-glow': 'rgba(255, 105, 180, 0.2)',
@@ -198,6 +199,7 @@ export const themes = {
             '--c-positive': '#D9F99D',
             '--c-negative': '#F87171',
             '--c-warning': '#FDBA74',
+            '--c-streak': '#FB923C',
             '--c-cta': '#D9F99D',
             '--c-cta-ink': '#18181B',
             '--c-hero': '#FDBA74',
@@ -301,6 +303,7 @@ export const themes = {
             '--c-positive': '#178049',      // Травяной зелёный
             '--c-negative': '#C9361F',      // Помидорный
             '--c-warning': '#A86400',       // Янтарный
+            '--c-streak': '#D9481C',        // Огонь серии
 
             // --- Тени ---
             '--c-glow': 'rgba(255, 210, 63, 0.35)',

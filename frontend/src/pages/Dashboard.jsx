@@ -4,6 +4,7 @@ import BalanceRadar from '../components/BalanceRadar'
 import LevelRing from '../components/LevelRing'
 import PomodoroTimer from '../components/PomodoroTimer'
 import SegmentBar from '../components/SegmentBar'
+import StreakCard from '../components/StreakCard'
 import EmptyState from '../components/EmptyState'
 import {
     ArrowRightIcon,
@@ -20,6 +21,7 @@ import { useSessionStore } from '../stores/sessionStore'
 import { useTaskStore } from '../stores/taskStore'
 import { buildAchievementStats, evaluateAchievements } from '../lib/achievements'
 import { attributeColor, attributeLabel, difficultyMeta } from '../lib/meta'
+import { streakInfo } from '../lib/streak'
 import {
     clampPercent,
     dayKey,
@@ -165,26 +167,7 @@ export default function Dashboard() {
     const weekTotal = week.reduce((sum, day) => sum + day.minutes, 0)
     const weekPeak = Math.max(1, ...week.map((day) => day.minutes))
 
-    const streak = useMemo(() => {
-        const activeDays = new Set(
-            sessions
-                .filter((session) => (Number(session.durationInMin) || 0) > 0)
-                .map((session) => dayKey(session.createdAt)),
-        )
-        if (activeDays.size === 0) return 0
-
-        let cursor = new Date()
-        if (!activeDays.has(dayKey(cursor))) {
-            cursor = new Date(cursor.getTime() - 24 * 60 * 60 * 1000)
-        }
-
-        let count = 0
-        while (activeDays.has(dayKey(cursor))) {
-            count += 1
-            cursor = new Date(cursor.getTime() - 24 * 60 * 60 * 1000)
-        }
-        return count
-    }, [sessions])
+    const streak = streakInfo(profile)
 
     const visibleTasks = useMemo(() => {
         const tagsById = new Map(tags.map((tag) => [Number(tag.id), tag]))
@@ -494,9 +477,9 @@ export default function Dashboard() {
                             <p className="text-105" style={{ color: 'var(--c-muted)' }}>
                                 за неделю
                             </p>
-                            <p className="mt-1 text-105 font-semibold" style={{ color: 'var(--c-positive)' }}>
-                                {streak > 0
-                                    ? `${streak} ${plural(streak, 'день', 'дня', 'дней')} в ритме`
+                            <p className="mt-1 text-105 font-semibold" style={{ color: 'var(--c-streak)' }}>
+                                {streak.effective > 0
+                                    ? `${streak.effective} ${plural(streak.effective, 'день', 'дня', 'дней')} в ритме`
                                     : 'Начни серию'}
                             </p>
                         </div>
@@ -506,6 +489,8 @@ export default function Dashboard() {
 
             <div className="space-y-4">
                 <PomodoroTimer />
+
+                <StreakCard profile={profile} />
 
                 <section className="card card-lg p-5">
                     <div className="flex items-center justify-between gap-2">

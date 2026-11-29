@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Modal from './Modal'
 import Avatar from './Avatar'
-import { AlertIcon, PencilIcon } from './icons'
+import { AlertIcon, FlameIcon, PencilIcon } from './icons'
 import { userApi } from '../api/endpoints'
 import { getErrorMessage } from '../api/client'
 import { useAuthStore } from '../stores/authStore'
@@ -9,6 +9,7 @@ import { useProfileStore } from '../stores/profileStore'
 import { notify } from '../stores/toastStore'
 import { formatFileSize, validateAvatarFile } from '../lib/avatar'
 import { formatXp, plural } from '../lib/format'
+import { streakInfo } from '../lib/streak'
 
 export default function ProfileModal({ open, onClose }) {
   const profile = useProfileStore((state) => state.profile)
@@ -32,6 +33,7 @@ export default function ProfileModal({ open, onClose }) {
   const avatarSrc = preview || profile?.avatarUrl || null
   const canRemove = Boolean(profile?.avatarUrl) && !preview
   const locked = busy || removing
+  const streak = streakInfo(profile)
 
   useEffect(() => {
     setFile(null)
@@ -191,6 +193,16 @@ export default function ProfileModal({ open, onClose }) {
         <p className="mt-0.5 text-105 text-muted">
           {level} {plural(level, 'уровень', 'уровня', 'уровней')} · {formatXp(currentXp)} /{' '}
           {formatXp(nextLevelUp) || '—'} XP
+        </p>
+
+        <p
+          className="mt-1 flex max-w-full flex-wrap items-center justify-center gap-1.5 text-105 font-semibold"
+          style={{ color: streak.effective > 0 ? 'var(--c-streak)' : 'var(--c-muted)' }}
+        >
+          <FlameIcon size={12} />
+          {streak.effective > 0
+            ? `${streak.effective} ${plural(streak.effective, 'день', 'дня', 'дней')} подряд · рекорд ${streak.longest}`
+            : 'Серия начнётся с первой сессии'}
         </p>
 
         <button

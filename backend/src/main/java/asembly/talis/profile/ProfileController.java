@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -12,8 +13,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import asembly.talis.profile.dto.ProfileResponseDto;
 import asembly.talis.profile.dto.StatResponseDto;
+import asembly.talis.profile.dto.TimezoneRequestDto;
 import asembly.talis.profile.profile_attributes.ProfileAttributeService;
 import asembly.talis.user.User;
+import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import lombok.RequiredArgsConstructor;
 
 /**
@@ -52,6 +55,12 @@ public class ProfileController {
     @GetMapping("/get/me")
     public ResponseEntity<ProfileResponseDto> me(@AuthenticationPrincipal User user) {
         return ResponseEntity.ok(profileService.getByUserId(user.getId()));
+    }
+
+    @PatchMapping("/me/timezone")
+    public ResponseEntity<ProfileResponseDto> updateTimeZone(@AuthenticationPrincipal User user,
+            @RequestBody TimezoneRequestDto dto) {
+        return ResponseEntity.ok(profileService.updateTimezone(user.getProfile().getId(), dto.timezone()));
     }
 
 }

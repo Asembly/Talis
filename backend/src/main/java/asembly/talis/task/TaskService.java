@@ -1,6 +1,7 @@
 package asembly.talis.task;
 
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashSet;
@@ -17,6 +18,7 @@ import asembly.talis.common.events.ProfileLevelUpEvent;
 import asembly.talis.common.events.TaskCompletedEvent;
 import asembly.talis.common.exception.NotFoundException;
 import asembly.talis.common.exception.TaskAlreadyFinishedException;
+import asembly.talis.gamification.StreakService;
 import asembly.talis.gamification.XpService;
 import asembly.talis.profile.Profile;
 import asembly.talis.profile.ProfileService;
@@ -44,6 +46,7 @@ public class TaskService {
     private final TimeSessionService sessionService;
     private final AttributeService attributeService;
     private final XpService xpService;
+    private final StreakService streakService;
     private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
@@ -87,6 +90,7 @@ public class TaskService {
         var activeSession = sessionService.getActiveSession(id);
         if (activeSession.isPresent()) {
             var session = activeSession.get();
+
             sessionService.stopTimer(session);
 
             var totalDuration = sessionService.getTotalDuration(id);
@@ -142,12 +146,20 @@ public class TaskService {
         var response = sessionService.stopTimer(task);
 
         var totalDuration = sessionService.getTotalDuration(id);
-        xpService.reward(task, task.getDifficulty().getMultiplier(), totalDuration,
-                response.durationInMin());
 
-        taskRepository.save(task);
+        if (response.durationInMin() != null && response.durationInMin() > 0) {
 
-        eventPublisher.publishEvent(new ProfileLevelUpEvent(task.getProfile()));
+            xpService.reward(task, task.getDifficulty().getMultiplier(), totalDuration,
+                    response.durationInMin());
+
+            taskRepository.save(task);
+
+            var profile = task.getProfile();
+
+            streakService.touch(profile);
+
+            eventPublisher.publishEvent(new ProfileLevelUpEvent(profile));
+        }
 
         return response;
     }

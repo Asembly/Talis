@@ -23,6 +23,7 @@ import { useProfileStore } from '../stores/profileStore'
 import { useSessionStore } from '../stores/sessionStore'
 import { useTaskStore } from '../stores/taskStore'
 import { formatXp, percentOf, plural } from '../lib/format'
+import { streakInfo } from '../lib/streak'
 
 const NAV_ITEMS = [
   { to: '/', label: 'Обзор', icon: DashboardIcon, end: true },
@@ -212,6 +213,7 @@ export default function AppLayout() {
   const currentXp = Number(profile.currentXp) || 0
   const nextLevelUp = Number(profile.nextLevelUp) || 0
   const percent = percentOf(currentXp, nextLevelUp)
+  const streak = streakInfo(profile)
   const activeCount = tasks.filter(
     (task) => task.status === 'OPEN' || task.status === 'IN_PROGRESS',
   ).length
@@ -371,8 +373,28 @@ export default function AppLayout() {
           </span>
 
           <div className="ml-auto flex items-center gap-2">
+            {streak.effective > 0 ? (
+              <span
+                className="inline-flex h-7 items-center gap-1.5 px-2.5 text-100 font-bold"
+                style={{
+                  borderRadius: 'calc(var(--radius-sm, 12px) * 0.85)',
+                  backgroundColor: 'color-mix(in srgb, var(--c-streak) 15%, transparent)',
+                  color: 'var(--c-streak)',
+                }}
+                title={
+                  streak.status === 'grace'
+                    ? `Серия: ${streak.effective}. Сегодня ещё не отмечено`
+                    : `Серия: ${streak.effective} ${plural(streak.effective, 'день', 'дня', 'дней')} подряд`
+                }
+                aria-label={`Серия: ${streak.effective} ${plural(streak.effective, 'день', 'дня', 'дней')} подряд`}
+              >
+                <FlameIcon size={13} />
+                {streak.effective}
+              </span>
+            ) : null}
+
             <span
-              className="inline-flex h-7 items-center px-3 text-100 font-semibold uppercase tracking-[0.06em]"
+              className="hidden h-7 items-center px-3 text-100 font-semibold uppercase tracking-[0.06em] sm:inline-flex"
               style={{
                 borderRadius: 'calc(var(--radius-sm, 12px) * 0.85)',
                 backgroundColor: 'var(--c-cta)',
